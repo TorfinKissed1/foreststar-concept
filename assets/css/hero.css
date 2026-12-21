@@ -114,32 +114,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  padding-top: calc(0.5 * var(--u));
-}
-
-.hero__marks {
-  display: flex;
-  align-items: center;
-  gap: clamp(20px, calc(2 * var(--u)), 36px);
-  padding-top: calc(0.8 * var(--u));
-}
-
-.hero__mark {
-  display: block;
-  color: var(--color-paper-muted);
-  transition: color var(--transition);
-}
-
-.hero__sign {
-  width: auto;
-  height: clamp(36px, calc(3.6 * var(--u)), 60px);
-  fill: currentColor;
-}
-
-@media (hover: hover) {
-  .hero__mark:hover {
-    color: var(--color-paper);
-  }
+  padding-top: calc(1.6 * var(--u));
 }
 
 .hero__quick {
@@ -196,19 +171,11 @@
   }
 }
 
-/* Низкое окно ноутбука: текст собран плотнее, иначе знаки сертификатов ложатся на левый зигзаг. */
+/* Низкое окно ноутбука: текст собран плотнее, иначе кнопки ложатся на левый зигзаг. */
 @media (min-aspect-ratio: 1/1) and (max-height: 800px) {
   .hero__content {
     gap: calc(1.4 * var(--u));
     padding-top: calc(1.6 * var(--u));
-  }
-
-  .hero__marks {
-    padding-top: 0;
-  }
-
-  .hero__sign {
-    height: 32px;
   }
 }
 
@@ -238,15 +205,6 @@
 
   .hero__actions {
     padding-top: 4px;
-  }
-
-  .hero__marks {
-    gap: 24px;
-    padding-top: 4px;
-  }
-
-  .hero__sign {
-    height: 34px;
   }
 
   .hero__forest {
@@ -293,7 +251,13 @@
 
   .quick__link {
     flex: 1 0 auto;
-    padding: 0 18px;
+    padding: 0 12px;
+  }
+
+  .quick__brand {
+    display: block;
+    padding-top: 3px;
+    font-size: var(--fs-caption);
   }
 }
 

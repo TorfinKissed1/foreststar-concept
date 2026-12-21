@@ -20,8 +20,8 @@
     { title: 'Офис и реквизиты', meta: 'Москва, ул. Одесская, 2', hash: '#footer', words: 'контакты адрес telegram форестар рус' }
   ];
   const NAV_BY_TITLE = {
-    'hero-title': '#top', 'company-title': '#company', 'spirit-title': '#company', 'board-title': '#parquet',
-    'selections-title': '#parquet', 'catalog-title': '#catalog',
+    'hero-title': '#top', 'advantages-title': '#advantages', 'company-title': '#company', 'spirit-title': '#company',
+    'catalog-title': '#catalog',
     'where-title': '#where', 'certificates-title': '#info', 'care-title': '#info', 'faq-title': '#info'
   };
   const START_DECORS = 8;
