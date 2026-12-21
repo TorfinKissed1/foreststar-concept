@@ -121,22 +121,30 @@
   flex-direction: column;
   align-items: flex-start;
   gap: calc(2 * var(--u));
-  width: calc(46 * var(--u) + var(--gutter));
+  width: calc(48 * var(--u) + var(--gutter));
   max-width: 100%;
   padding: calc(3 * var(--u)) 0 0 var(--gutter);
 }
 
 .hero__title {
-  font: 500 clamp(34px, calc(4 * var(--u)), 76px) / 1.04 var(--font-head);
+  font: 500 clamp(32px, calc(3.4 * var(--u)), 68px) / 1.04 var(--font-head);
   letter-spacing: var(--track-head);
   text-transform: uppercase;
 }
 
-.hero__lead {
-  max-width: max(calc(36 * var(--u)), 400px);
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  max-width: max(calc(37 * var(--u)), 400px);
   color: var(--color-paper-muted);
   font-size: clamp(15px, calc(1.35 * var(--u)), 20px);
   line-height: 1.5;
+}
+
+/* Цена и название города не рвутся на дроби и дефисе. */
+.hero__nowrap {
+  white-space: nowrap;
 }
 
 .hero__actions {
@@ -207,12 +215,18 @@
     padding-top: calc(1.6 * var(--u));
   }
 
-  .hero__title {
-    font-size: clamp(30px, calc(3.6 * var(--u)), 76px);
+  .hero__text {
+    max-width: calc(40 * var(--u));
+    font-size: clamp(14px, calc(1.2 * var(--u)), 20px);
   }
 
   .hero__actions {
-    padding-top: calc(0.6 * var(--u));
+    padding-top: 0;
+  }
+
+  .hero__button {
+    min-height: 44px;
+    padding: 0 20px;
   }
 }
 
@@ -235,7 +249,7 @@
     font-size: clamp(30px, 8.4vw, 60px);
   }
 
-  .hero__lead {
+  .hero__text {
     max-width: 34em;
     font-size: clamp(15px, 2.2vw, 19px);
   }
@@ -302,6 +316,10 @@
 @media (max-width: 880px) and (max-height: 700px) {
   .hero__title {
     font-size: clamp(28px, 7.4vw, 60px);
+  }
+
+  .hero__text {
+    font-size: 14px;
   }
 
   .hero__forest {
