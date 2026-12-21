@@ -1,4 +1,4 @@
-/* Прелоадер: ряд ёлок на зелёной шторке, потом шторка уходит вверх и открывает первый экран.
+/* Прелоадер: крупный знак проявляется рядами стрелок снизу вверх, потом растворяется, и на том же фоне остаётся первый экран.
    Работает без скрипта и снимается по времени, поэтому на плохой сети страница под ним не застревает. */
 
 .preloader {
@@ -8,69 +8,57 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--color-sage);
+  background: var(--color-forest);
   color: var(--color-paper);
   pointer-events: none;
-  animation: preloader-leave 0.7s cubic-bezier(0.7, 0, 0.3, 1) 1.3s forwards;
+  animation: preloader-leave 0.7s ease-in-out 1.7s forwards;
 }
 
-.preloader__forest {
-  width: clamp(190px, 17vw, 300px);
+.preloader__mark {
+  width: min(clamp(200px, 26vw, 460px), 64vh);
   overflow: visible;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 3;
+  fill: currentColor;
 }
 
-/* Ёлки поднимаются по очереди слева направо, номер ёлки в --i. */
-.preloader__tree {
+/* Номер ряда в --i, снизу вверх. */
+.preloader__row {
   --i: 0;
-  animation: preloader-tree 0.5s ease-out calc(var(--i) * 0.09s) backwards;
+  animation: preloader-row 0.8s ease-out calc(var(--i) * 0.17s) backwards;
 }
 
-.preloader__tree:nth-child(2) {
+.preloader__row:nth-child(2) {
   --i: 1;
 }
 
-.preloader__tree:nth-child(3) {
+.preloader__row:nth-child(3) {
   --i: 2;
 }
 
-.preloader__tree:nth-child(4) {
+.preloader__row:nth-child(4) {
   --i: 3;
 }
 
-.preloader__tree:nth-child(5) {
+.preloader__row:nth-child(5) {
   --i: 4;
 }
 
-.preloader__tree:nth-child(6) {
-  --i: 5;
-}
-
-.preloader__tree:nth-child(7) {
-  --i: 6;
-}
-
-.preloader__edge {
-  position: absolute;
-  top: calc(100% - 1px);
-  left: 0;
-  width: 100%;
-  fill: var(--color-sage);
-}
-
-@keyframes preloader-tree {
+@keyframes preloader-row {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(5px);
   }
 }
 
-/* Зигзаг под шторкой высотой 5% ширины окна, вместе с ней за край уходит и он. */
+/* Последним кадром прозрачный слой уезжает за край и не лежит поверх страницы. */
 @keyframes preloader-leave {
+  99% {
+    opacity: 0;
+    transform: none;
+  }
+
   to {
-    transform: translateY(calc(-100% - 5.2vw));
+    opacity: 0;
+    transform: translateY(-101%);
   }
 }
 
