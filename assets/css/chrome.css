@@ -34,6 +34,12 @@
   align-items: center;
   gap: 12px;
   color: var(--color-paper);
+  transition: opacity var(--transition), visibility var(--transition);
+}
+
+.header--bare .logo {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .logo__mark {
@@ -87,6 +93,17 @@
 @media (hover: hover) {
   .nav__link:hover {
     color: var(--color-paper);
+  }
+}
+
+/* От 1024 до 1180 пять пунктов входят в строку только с уменьшенными промежутками. */
+@media (max-width: 1180px) {
+  .nav {
+    gap: 14px;
+  }
+
+  .nav__link {
+    letter-spacing: 0.05em;
   }
 }
 

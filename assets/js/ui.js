@@ -21,8 +21,7 @@
   ];
   const NAV_BY_TITLE = {
     'hero-title': '#top', 'advantages-title': '#advantages', 'company-title': '#company', 'spirit-title': '#company',
-    'catalog-title': '#catalog',
-    'where-title': '#where', 'certificates-title': '#info', 'care-title': '#info', 'faq-title': '#info'
+    'catalog-title': '#catalog', 'where-title': '#where', 'certificates-title': '#info', 'care-title': '#info', 'faq-title': '#info'
   };
   const START_DECORS = 8;
   const SWIPE_CLOSE = 72;
@@ -97,6 +96,16 @@
     };
     window.addEventListener('scroll', sync, { passive: true });
     sync();
+  }
+
+  // Пока на первом экране виден крупный логотип, маленький в шапке спрятан: два одинаковых рядом не нужны.
+  function initHeroLogo() {
+    if (!('IntersectionObserver' in window)) return;
+    const header = document.querySelector('[data-header]');
+    const observer = new IntersectionObserver(function (entries) {
+      header.classList.toggle('header--bare', entries[entries.length - 1].isIntersecting);
+    }, { rootMargin: '-' + header.offsetHeight + 'px 0px 0px 0px' });
+    observer.observe(document.querySelector('[data-hero-logo]'));
   }
 
   function initNavSpy() {
@@ -340,6 +349,7 @@
   }
 
   initHeader();
+  initHeroLogo();
   initNavSpy();
   initMenu();
   initSearch();
