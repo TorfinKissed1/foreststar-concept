@@ -1,0 +1,326 @@
+/* Паркет: срез доски со слоями, размеры, селекции. */
+
+.board__inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(32px, 5vw, 96px);
+}
+
+.board__figure {
+  flex: 1.1 1 0;
+  min-width: 0;
+}
+
+.board__body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: clamp(16px, 1.8vw, 26px);
+  min-width: 0;
+}
+
+.scheme {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.scheme__layer {
+  transition: opacity var(--transition);
+}
+
+.scheme--focus .scheme__layer {
+  opacity: 0.2;
+}
+
+.scheme--focus .scheme__layer--active {
+  opacity: 1;
+}
+
+.scheme__lacquer {
+  fill: var(--color-gold);
+}
+
+.scheme__wood {
+  fill: var(--color-bark);
+}
+
+.scheme__grain {
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-width: 1.2;
+  opacity: 0.6;
+}
+
+.scheme__glue {
+  fill: var(--color-sage);
+}
+
+.scheme__ply {
+  fill: var(--color-paper-deep);
+  stroke: var(--color-bark);
+  stroke-width: 1.2;
+}
+
+.scheme__seam {
+  fill: none;
+  stroke: var(--color-bark);
+  stroke-width: 1;
+  opacity: 0.35;
+}
+
+/* Пропил цветом фона секции: он читается как вырез в фанере. */
+.scheme__kerf {
+  fill: var(--color-paper);
+  stroke: var(--color-bark);
+  stroke-width: 1.2;
+}
+
+.scheme__lock {
+  fill: none;
+  stroke: var(--color-sage);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.scheme__rule,
+.scheme__lead {
+  fill: none;
+  stroke: var(--color-forest);
+  stroke-width: 1;
+  opacity: 0.45;
+}
+
+.scheme__dim {
+  fill: var(--color-forest-muted);
+  font: 400 13px var(--font-text);
+}
+
+.scheme__mark {
+  fill: var(--color-paper);
+  stroke: var(--color-forest);
+  stroke-width: 1;
+  cursor: pointer;
+  transition: fill var(--transition);
+}
+
+.scheme__num {
+  fill: var(--color-forest);
+  stroke: none;
+  font: 500 13px var(--font-text);
+  pointer-events: none;
+  transition: fill var(--transition);
+}
+
+.scheme__mark--active {
+  fill: var(--color-forest);
+}
+
+.scheme__mark--active .scheme__num {
+  fill: var(--color-paper);
+}
+
+.layers {
+  border-top: 1px solid var(--line);
+}
+
+.layers__item {
+  border-bottom: 1px solid var(--line);
+}
+
+.layer {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.4vw, 22px);
+  width: 100%;
+  padding: clamp(10px, min(1.3vw, 1.5vh), 18px) 0;
+  text-align: left;
+  transition: color var(--transition);
+}
+
+.layer__num {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-forest);
+  border-radius: 50%;
+  color: var(--color-forest);
+  font: 500 16px / 1 var(--font-text);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.layer--active .layer__num {
+  background: var(--color-forest);
+  color: var(--color-paper);
+}
+
+.layer__body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.layer__name {
+  font: 500 var(--fs-h3) / 1.12 var(--font-head);
+  letter-spacing: var(--track-head);
+  text-transform: uppercase;
+}
+
+.layer__text {
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+@media (hover: hover) {
+  .layer:hover {
+    color: var(--color-sage);
+  }
+}
+
+.specs {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: clamp(32px, min(5vw, 5vh), 80px);
+  border-top: 1px solid var(--line);
+}
+
+.specs__item {
+  display: flex;
+  flex: 1 1 220px;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: clamp(16px, 1.8vw, 26px) clamp(12px, 1.6vw, 28px) 0 0;
+}
+
+.specs__name {
+  color: var(--text-muted);
+  font: 500 12px / 1 var(--font-text);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+
+.specs__value {
+  font: 500 clamp(18px, 1.5vw, 23px) / 1.2 var(--font-text);
+}
+
+.selections__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.selection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.selection__image {
+  width: 100%;
+  max-height: var(--photo-h);
+  margin-bottom: 8px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.selection__text {
+  color: var(--text-muted);
+}
+
+.selection__note {
+  margin-top: auto;
+  padding-top: 6px;
+  color: var(--accent);
+  font-size: var(--fs-caption);
+}
+
+/* В одну колонку порядок другой: заголовок, срез, слои. Обёртка текста растворяется, чтобы срез встал между ними. */
+@media (max-width: 1024px) {
+  .board__inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: clamp(18px, 3vw, 28px);
+  }
+
+  .board__body {
+    display: contents;
+  }
+
+  .board__title {
+    order: 1;
+  }
+
+  .board__lead {
+    order: 2;
+  }
+
+  .board__figure {
+    flex: none;
+    order: 3;
+    align-self: center;
+    width: min(100%, 560px);
+  }
+
+  .board__layers {
+    order: 4;
+  }
+
+  /* В одну колонку размеры идут сразу под списком слоёв: линию между ними даёт последний слой. */
+  .specs {
+    margin-top: 8px;
+    border-top: 0;
+  }
+
+  .specs__item {
+    flex-basis: max(220px, 40%);
+  }
+}
+
+@media (max-width: 768px) {
+  /* Три селекции на телефоне листаются вбок: карточка с текстом помещается в экран целиком. */
+  .selections__grid {
+    display: flex;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow: auto hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .selections__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Карточка за краем экрана не должна ждать появления: её видят только после прокрутки вбок.
+     Гасится длительность, а не сама анимация: иначе при повороте планшета появление играет заново. */
+  .selection {
+    flex: 0 0 min(66vw, 260px);
+    opacity: 1;
+    animation-duration: 0s;
+    scroll-snap-align: start;
+  }
+}
+
+/* На телефоне срез показан крупно от правого края и уходит за левый: цифры слоёв остаются читаемыми. */
+@media (max-width: 600px) {
+  .board__figure {
+    align-self: stretch;
+    width: auto;
+    margin-inline: calc(-1 * var(--gutter));
+    overflow: hidden;
+  }
+
+  .scheme {
+    width: 580px;
+    max-width: none;
+    margin-left: calc(100% - 584px);
+  }
+}

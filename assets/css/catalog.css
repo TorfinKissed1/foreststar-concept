@@ -1,0 +1,378 @@
+/* Каталог: породы, форматы, лента декоров. Объекты. */
+
+.catalog {
+  padding-bottom: clamp(56px, 7vw, 112px);
+}
+
+.species {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.species__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  padding: clamp(16px, 1.8vw, 28px);
+  width: 100%;
+  max-height: max(260px, 56vh);
+  overflow: hidden;
+  border: 1px solid transparent;
+  aspect-ratio: 4 / 5;
+  color: var(--color-paper);
+  transition: border-color var(--transition);
+}
+
+/* Вуаль снизу: название читается и на светлом ясене. */
+.species__card::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(17, 37, 32, 0) 42%, rgba(17, 37, 32, 0.82) 100%);
+  content: "";
+}
+
+.species__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.species__name {
+  position: relative;
+  z-index: 1;
+  font: 500 clamp(30px, 3.4vw, 54px) / 1 var(--font-head);
+  letter-spacing: var(--track-head);
+  text-transform: uppercase;
+}
+
+.species__note {
+  position: relative;
+  z-index: 1;
+  padding-top: 10px;
+  font-size: var(--fs-small);
+  line-height: 1.35;
+}
+
+@media (hover: hover) {
+  .species__card:hover {
+    border-color: var(--color-gold);
+  }
+}
+
+.formats {
+  display: flex;
+  align-items: center;
+  gap: clamp(32px, 6vw, 112px);
+  padding-block: clamp(44px, min(6vw, 7vh), 96px);
+}
+
+.formats__media {
+  flex: 0 1 320px;
+  min-width: 0;
+}
+
+.formats__body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: clamp(16px, 1.8vw, 26px);
+  min-width: 0;
+}
+
+.formats__list {
+  border-top: 1px solid var(--line);
+}
+
+.formats__item {
+  border-bottom: 1px solid var(--line);
+}
+
+.formats__note {
+  color: var(--text-muted);
+}
+
+.format {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 32px;
+  padding: clamp(14px, 1.5vw, 22px) 0;
+  transition: color var(--transition);
+}
+
+.format__name {
+  font: 500 var(--fs-h3) / 1.12 var(--font-head);
+  letter-spacing: var(--track-head);
+  text-transform: uppercase;
+}
+
+.format__text {
+  flex: 0 1 25em;
+  color: var(--text-muted);
+}
+
+@media (hover: hover) {
+  .format:hover {
+    color: var(--color-gold);
+  }
+}
+
+.ribbon {
+  scroll-margin-top: clamp(16px, 2vw, 32px);
+}
+
+.ribbon__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  padding-bottom: clamp(20px, 2.4vw, 36px);
+}
+
+.ribbon__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ribbon__arrows {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.ribbon__arrow--prev {
+  transform: scaleX(-1);
+}
+
+/* Лента идёт от края до края, первый декор стоит по левой границе контейнера. */
+.ribbon__track {
+  display: flex;
+  gap: var(--gap);
+  padding-inline: var(--edge);
+  overflow: auto hidden;
+  scroll-padding-inline: var(--edge);
+  scrollbar-width: none;
+  cursor: grab;
+  transition: opacity 0.2s ease;
+}
+
+.ribbon__track::-webkit-scrollbar {
+  display: none;
+}
+
+.ribbon__track:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Прилипание к карточке только под палец: мышью ленту тянут свободно и листают стрелками. */
+@media (pointer: coarse) {
+  .ribbon__track {
+    scroll-snap-type: x proximity;
+  }
+}
+
+.ribbon__track--dragging {
+  cursor: grabbing;
+}
+
+.ribbon__track--switching {
+  opacity: 0;
+}
+
+.decor {
+  position: relative;
+  display: flex;
+  flex: 0 0 clamp(180px, 16vw, 270px);
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  scroll-snap-align: start;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.decor--hidden {
+  display: none;
+}
+
+/* Рамка найденного поиском декора: появляется и гаснет только прозрачностью. */
+.decor::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  border: 2px solid var(--color-gold);
+  aspect-ratio: 4 / 5;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  content: "";
+}
+
+.decor--found::after {
+  opacity: 1;
+}
+
+.decor__image {
+  width: 100%;
+  margin-bottom: 10px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.decor__name {
+  font: 500 clamp(18px, 1.45vw, 22px) / 1.15 var(--font-head);
+  letter-spacing: var(--track-head);
+  text-transform: uppercase;
+}
+
+.decor__meta {
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+
+.objects__inner {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(28px, 4vw, 72px);
+}
+
+.objects__intro {
+  display: flex;
+  flex: 0 1 300px;
+  flex-direction: column;
+  gap: clamp(16px, 1.8vw, 26px);
+  min-width: 0;
+}
+
+.objects__list {
+  display: grid;
+  flex: 1 1 0;
+  grid-template-columns: repeat(4, minmax(0, 260px));
+  justify-content: space-between;
+  gap: var(--gap);
+  min-width: 0;
+}
+
+.object {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.object__media {
+  width: 100%;
+  margin-bottom: 8px;
+  aspect-ratio: 3 / 4;
+  background: var(--color-forest-line);
+  object-fit: cover;
+}
+
+.object__place {
+  color: var(--accent);
+  font: 500 12px / 1.2 var(--font-text);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+
+.object__text {
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Подпись в одну строку занимает место двух: линии соседних карточек стоят на одной высоте. */
+.object__spec {
+  min-height: calc(2.8em + 13px);
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+
+@media (max-width: 1024px) {
+  /* На планшете и телефоне ролик с вариантами укладки жмётся к краю и ничего не добавляет к списку. */
+  .formats__media {
+    display: none;
+  }
+
+  .objects__inner {
+    flex-direction: column;
+  }
+
+  .objects__intro,
+  .objects__list {
+    flex: none;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Фильтры на телефоне идут одной строкой и листаются вбок, стрелки ленты не нужны: её ведут пальцем. */
+  .ribbon__filters {
+    flex-wrap: nowrap;
+    width: calc(100% + 2 * var(--gutter));
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .ribbon__filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ribbon__arrows {
+    display: none;
+  }
+
+  .decor {
+    flex-basis: min(46vw, 210px);
+  }
+
+  /* Объекты листаются вбок: фото Cascade City остаётся в родном размере. */
+  .objects__list {
+    display: flex;
+    width: calc(100% + 2 * var(--gutter));
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow: auto hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .objects__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Карточка за краем экрана не должна ждать появления: её видят только после прокрутки вбок.
+     Гасится длительность, а не сама анимация: иначе при повороте планшета появление играет заново. */
+  .object {
+    flex: 0 0 min(62vw, 260px);
+    opacity: 1;
+    animation-duration: 0s;
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .species {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .species__card {
+    aspect-ratio: 16 / 10;
+  }
+}

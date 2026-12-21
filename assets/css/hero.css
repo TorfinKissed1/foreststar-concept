@@ -1,0 +1,319 @@
+/* Первый экран: лес в зигзагах. Видео лежит одним слоем, зигзаги вырезает тёмная накладка поверх него. */
+
+.hero {
+  /* Единица ленты: от ширины экрана, на низких окнах от высоты. Склоны зигзагов остаются под 45 градусов. */
+  --u: min(1vw, 1.75vh);
+  --quick-h: 76px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: max(100svh, 620px);
+  padding-top: var(--header-h);
+  overflow: hidden;
+  background: var(--color-forest);
+  color: var(--color-paper);
+}
+
+@supports (height: 1svh) {
+  .hero {
+    --u: min(1vw, 1.75svh);
+  }
+}
+
+.hero__forest {
+  position: absolute;
+  right: 0;
+  bottom: var(--quick-h);
+  left: 0;
+  height: calc(40 * var(--u));
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+}
+
+/* Полоса цвета фона закрывает верхние 3 px ленты: на дробных размерах у края не проступает светлая линия кадра. */
+.hero__forest::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: var(--color-forest);
+  content: "";
+}
+
+/* Прозрачность приглушает кадр фоном секции, чтобы лес не спорил с текстом. */
+.hero__video {
+  --focus-y: 62%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center var(--focus-y);
+  opacity: 0.88;
+}
+
+/* Блок ролика сам держит пропорции кадра 16:9 и перекрывает ленту целиком:
+   часть сборок WebKit не слушается object-fit у видео и оставляет чёрные поля по краям. */
+@supports (width: 1cqw) {
+  .hero__video {
+    top: var(--focus-y);
+    left: 50%;
+    width: max(100cqw, 100cqh * 16 / 9);
+    height: max(100cqh, 100cqw * 9 / 16);
+    transform: translate(-50%, calc(-1 * var(--focus-y)));
+  }
+}
+
+.hero__mask {
+  position: absolute;
+  max-width: none;
+  overflow: visible;
+  fill: var(--color-forest);
+}
+
+.hero__mask--wide {
+  bottom: 0;
+  left: 0;
+  width: calc(206 * var(--u));
+  height: calc(40 * var(--u));
+}
+
+.hero__mask--tall {
+  display: none;
+}
+
+.hero__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(2 * var(--u));
+  width: calc(46 * var(--u) + var(--gutter));
+  max-width: 100%;
+  padding: calc(3 * var(--u)) 0 0 var(--gutter);
+}
+
+.hero__title {
+  font: 500 clamp(34px, calc(4 * var(--u)), 76px) / 1.04 var(--font-head);
+  letter-spacing: var(--track-head);
+  text-transform: uppercase;
+}
+
+.hero__lead {
+  max-width: max(calc(36 * var(--u)), 400px);
+  color: var(--color-paper-muted);
+  font-size: clamp(15px, calc(1.35 * var(--u)), 20px);
+  line-height: 1.5;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: calc(0.5 * var(--u));
+}
+
+.hero__marks {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, calc(2 * var(--u)), 36px);
+  padding-top: calc(0.8 * var(--u));
+}
+
+.hero__mark {
+  display: block;
+  color: var(--color-paper-muted);
+  transition: color var(--transition);
+}
+
+.hero__sign {
+  width: auto;
+  height: clamp(36px, calc(3.6 * var(--u)), 60px);
+  fill: currentColor;
+}
+
+@media (hover: hover) {
+  .hero__mark:hover {
+    color: var(--color-paper);
+  }
+}
+
+.hero__quick {
+  position: relative;
+  margin-top: auto;
+}
+
+.quick {
+  display: flex;
+  flex: none;
+  height: var(--quick-h);
+  padding: 0 var(--gutter);
+  border-top: 1px solid var(--color-paper-line);
+  background: var(--color-forest);
+}
+
+.quick__link {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 0 clamp(12px, 1.6vw, 28px);
+  border-left: 1px solid var(--color-paper-line);
+  transition: color var(--transition);
+}
+
+.quick__link:focus-visible {
+  outline-offset: -2px;
+}
+
+.quick__link:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.quick__name {
+  font: 500 clamp(17px, 1.45vw, 23px) / 1 var(--font-head);
+  letter-spacing: var(--track-head);
+  text-transform: uppercase;
+}
+
+.quick__note {
+  color: var(--color-paper-muted);
+  font-size: var(--fs-caption);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .quick__link:hover {
+    color: var(--color-gold);
+  }
+}
+
+/* Низкое окно ноутбука: текст собран плотнее, иначе знаки сертификатов ложатся на левый зигзаг. */
+@media (min-aspect-ratio: 1/1) and (max-height: 800px) {
+  .hero__content {
+    gap: calc(1.4 * var(--u));
+    padding-top: calc(1.6 * var(--u));
+  }
+
+  .hero__marks {
+    padding-top: 0;
+  }
+
+  .hero__sign {
+    height: 32px;
+  }
+}
+
+/* Узкий или вытянутый вверх экран: текст сверху, лента занимает остаток высоты и растёт вместе с ним. */
+@media (max-width: 880px), (max-aspect-ratio: 1/1) {
+  .hero {
+    --quick-h: 68px;
+    min-height: calc(100vh - var(--dock-h));
+    min-height: calc(100svh - var(--dock-h) - env(safe-area-inset-bottom, 0px));
+  }
+
+  .hero__content {
+    order: 1;
+    gap: 14px;
+    width: auto;
+    padding: 18px var(--gutter) 0;
+  }
+
+  .hero__title {
+    font-size: clamp(30px, 8.4vw, 60px);
+  }
+
+  .hero__lead {
+    max-width: 34em;
+    font-size: clamp(15px, 2.2vw, 19px);
+  }
+
+  .hero__actions {
+    padding-top: 4px;
+  }
+
+  .hero__marks {
+    gap: 24px;
+    padding-top: 4px;
+  }
+
+  .hero__sign {
+    height: 34px;
+  }
+
+  .hero__forest {
+    position: relative;
+    bottom: auto;
+    flex: 1 1 0;
+    order: 2;
+    height: auto;
+    min-height: 160px;
+    margin-top: 22px;
+  }
+
+  .hero__video {
+    --focus-y: 50%;
+  }
+
+  .hero__mask--wide {
+    display: none;
+  }
+
+  /* Накладка тянется по высоте ленты и прижата вправо: на любом телефоне виден высокий правый пик. */
+  .hero__mask--tall {
+    right: -1px;
+    bottom: -1px;
+    display: block;
+    width: auto;
+    height: calc(100% + 2px);
+    aspect-ratio: 180 / 52;
+  }
+
+  .hero__quick {
+    order: 3;
+    margin-top: 0;
+  }
+
+  .quick {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .quick::-webkit-scrollbar {
+    display: none;
+  }
+
+  .quick__link {
+    flex: 1 0 auto;
+    padding: 0 18px;
+  }
+}
+
+/* Две кнопки делят строку по длине подписи: «Смотреть каталог» остаётся в одну строку. */
+@media (max-width: 480px) {
+  .hero__actions {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .hero__button {
+    flex: 1 1 auto;
+    padding: 0 10px;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero__button {
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+}

@@ -1,0 +1,443 @@
+/* Где купить: карта России во всю секцию, города и салоны колонкой справа поверх карты.
+   Карту двигают и приближают: сдвиг и масштаб ставит map.js, без него она стоит в исходном положении. */
+
+.where {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(20px, 2.4vw, 36px);
+  /* Ровно окно под шапкой: по ссылке из меню секция видна целиком вместе с кнопками масштаба. */
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100svh - var(--header-h));
+  padding-block: clamp(32px, 4vw, 56px);
+  overflow: hidden;
+  overflow: clip;
+  isolation: isolate;
+  background: var(--color-forest);
+  color: var(--color-paper);
+}
+
+/* Правая часть карты уходит в тень: поверх неё стоит текст. */
+.where::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(17, 37, 32, 0) 36%, rgba(17, 37, 32, 0.88) 58%);
+  pointer-events: none;
+  content: "";
+}
+
+.where__head,
+.where__body {
+  position: relative;
+  z-index: 2;
+  width: min(46%, 640px);
+  margin-right: var(--edge);
+  margin-left: auto;
+}
+
+.where__head {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.4vw, 20px);
+}
+
+.where__body {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(20px, 2.6vw, 44px);
+}
+
+.where__map {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Палец вбок двигает карту, вверх и вниз прокручивает страницу. */
+.where__map--live {
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.where__map--dragging {
+  cursor: grabbing;
+}
+
+.where__zoom {
+  position: absolute;
+  z-index: 4;
+  bottom: clamp(24px, 3vw, 40px);
+  left: var(--edge);
+  display: flex;
+  gap: 8px;
+}
+
+.where__zoom-button {
+  background: var(--color-forest);
+}
+
+.where__tabs {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  border-top: 1px solid var(--line);
+}
+
+.where__panels {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+}
+
+/* Холст держит пропорции контура; на низком окне сужается, чтобы карта помещалась по высоте. */
+.map {
+  position: relative;
+  flex: none;
+  width: min(100%, calc((100vh - var(--header-h) - 24px) * 1000 / 536));
+  aspect-ratio: 1000 / 536;
+  transform-origin: 0 0;
+}
+
+.map__land {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--color-sage);
+  stroke: var(--color-sage);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  opacity: 0.55;
+}
+
+/* Кнопка города: точка стоит ровно в координате, зона нажатия 44 px.
+   Обратный масштаб держит точку и подпись в одном размере, как бы ни приблизили карту. */
+.map__city {
+  position: absolute;
+  z-index: 3;
+  top: var(--y);
+  left: var(--x);
+  display: flex;
+  align-items: center;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  color: var(--color-paper-muted);
+  transform: scale(calc(1 / var(--map-scale, 1)));
+  transform-origin: 22px 22px;
+  transition: color var(--transition);
+}
+
+.map__dot {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+.map__dot::before {
+  position: absolute;
+  inset: 9px;
+  border: 1px solid var(--color-gold);
+  border-radius: 50%;
+  opacity: 0.5;
+  transform: scale(0.72);
+  transition: opacity var(--transition), transform var(--transition);
+  content: "";
+}
+
+.map__dot::after {
+  position: absolute;
+  inset: 16px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  transition: background-color var(--transition);
+  content: "";
+}
+
+.map__name {
+  margin-left: -4px;
+  font: 500 13px / 1 var(--font-text);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.map__city--active {
+  color: var(--color-paper);
+}
+
+.map__city--active .map__dot::before {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+.map__city--active .map__dot::after {
+  background: var(--color-paper);
+}
+
+@media (hover: hover) {
+  .map__city:hover {
+    color: var(--color-paper);
+  }
+}
+
+.city-tab {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-muted);
+  text-align: left;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.city-tab:focus-visible {
+  outline-offset: -2px;
+}
+
+.city-tab--active {
+  border-bottom-color: var(--color-gold);
+  color: var(--color-paper);
+}
+
+.city-tab__name {
+  font: 500 clamp(17px, 1.5vw, 22px) / 1.1 var(--font-head);
+  letter-spacing: var(--track-head);
+  text-transform: uppercase;
+}
+
+.city-tab__count {
+  color: var(--color-gold);
+  font: 500 clamp(16px, 1.3vw, 19px) / 1 var(--font-text);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) {
+  .city-tab:hover {
+    color: var(--color-paper);
+  }
+}
+
+.city-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Со скриптом виден только выбранный город; без скрипта все списки идут подряд.
+   Списки лежат в одной ячейке: высота всегда по самому длинному, и секция не прыгает при смене города. */
+.where--ready .where__panels {
+  display: grid;
+}
+
+.where--ready .city-panel {
+  grid-area: 1 / 1;
+  align-self: start;
+  visibility: hidden;
+}
+
+.where--ready .city-panel--active {
+  visibility: visible;
+  animation: panel-in 0.3s ease-out;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.city-panel__count {
+  padding-bottom: 10px;
+  color: var(--color-gold);
+  font: 500 12px / 1 var(--font-text);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+
+.city-panel__list {
+  border-top: 1px solid var(--line);
+}
+
+.city-panel__item {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(5px, 0.9vh, 9px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.city-panel__salon {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.city-panel__address {
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+  line-height: 1.4;
+}
+
+/* На вытянутом вверх планшете карта по ширине окна невысокая: секция не тянется на весь экран. */
+@media (max-width: 1023px) {
+  .where {
+    min-height: min(calc(100vh - var(--header-h)), 720px);
+  }
+}
+
+/* Телефон и планшет в портрете: карта в потоке, приближена к европейской части, города кнопками под ней. */
+@media (max-width: 880px) {
+  .where {
+    --map-h: clamp(300px, 78vw, 440px);
+    justify-content: flex-start;
+    min-height: 0;
+    padding-block: var(--section-pad);
+  }
+
+  .where::after {
+    content: none;
+  }
+
+  .where__head,
+  .where__body {
+    width: auto;
+    margin: 0;
+    padding: 0 var(--gutter);
+  }
+
+  .where__body {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .where__map {
+    position: relative;
+    inset: auto;
+    display: block;
+    height: var(--map-h);
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  /* Низ карты уходит в фон секции, а не обрывается по линии. */
+  .where__map::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 14%;
+    background: linear-gradient(180deg, rgba(17, 37, 32, 0), var(--color-forest));
+    pointer-events: none;
+    content: "";
+  }
+
+  /* Города занимают 25% ширины холста и 36% высоты: их середина стоит по центру окна карты. */
+  .map {
+    position: absolute;
+    top: calc(-0.3 * var(--map-h));
+    left: calc(50% - 0.49 * var(--map-h));
+    width: calc(3.2 * var(--map-h));
+  }
+
+  .where__zoom {
+    right: var(--gutter);
+    bottom: 12px;
+    left: auto;
+  }
+
+  .map__city--flip {
+    flex-direction: row-reverse;
+    margin-left: 0;
+    transform: scale(calc(1 / var(--map-scale, 1))) translateX(calc(22px - 100%));
+    transform-origin: 0 22px;
+  }
+
+  .map__city--flip .map__name {
+    margin-right: -4px;
+    margin-left: 0;
+  }
+
+  .where__tabs {
+    flex: none;
+    flex-direction: row;
+    width: calc(100% + 2 * var(--gutter));
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    gap: 8px;
+    overflow-x: auto;
+    border-top: 0;
+    scrollbar-width: none;
+  }
+
+  .where__tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .where__panels {
+    flex: none;
+  }
+
+  .city-tab {
+    flex: none;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+  }
+
+  .city-tab--active {
+    border-color: var(--color-gold);
+  }
+
+  .city-tab__name,
+  .city-tab__count {
+    font-size: 16px;
+  }
+}
+
+/* Телефон и невысокое окно ноутбука: салоны в две колонки, сеть с несколькими адресами во всю ширину. */
+@media (max-width: 880px), (min-width: 1200px) and (max-height: 880px) {
+  .city-panel__list {
+    display: grid;
+    grid-auto-flow: dense;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+  }
+
+  .city-panel__item--wide {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+
+  .city-panel__item--wide .city-panel__salon {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1200px) and (max-height: 880px) {
+  .where__panels {
+    flex-grow: 1.6;
+  }
+}
+
+/* На телефоне адрес в половину ширины рвётся на две строки: у сети адреса идут столбиком. */
+@media (max-width: 600px) {
+  .city-panel__item--wide {
+    display: flex;
+  }
+}

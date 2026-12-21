@@ -1,0 +1,267 @@
+/* Шапка, нижняя панель телефона и подвал. Лист меню и поиск лежат в overlays.css. */
+
+.header {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 32px);
+  height: var(--header-h);
+  padding: 0 var(--gutter);
+  border-bottom: 1px solid transparent;
+  color: var(--color-paper);
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+/* Ниже 1024 шапка уезжает со страницей, линия под ней там не нужна. */
+@media (min-width: 1024px) {
+  .header--solid {
+    border-bottom-color: var(--color-paper-line);
+    background: var(--color-forest);
+  }
+}
+
+.header__nav {
+  margin-left: auto;
+}
+
+.logo {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-paper);
+}
+
+.logo__mark {
+  width: 46px;
+  height: 36px;
+  fill: currentColor;
+}
+
+.logo__word {
+  width: 136px;
+  height: 25px;
+  fill: currentColor;
+}
+
+.nav {
+  display: flex;
+  gap: clamp(16px, 2.2vw, 40px);
+}
+
+.nav__link {
+  position: relative;
+  padding: 14px 0;
+  color: var(--color-paper-muted);
+  font: 500 13px / 1 var(--font-text);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+
+.nav__link::after {
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+  left: 0;
+  height: 1px;
+  background: var(--color-gold);
+  opacity: 0;
+  transition: opacity var(--transition);
+  content: "";
+}
+
+.nav__link--active {
+  color: var(--color-paper);
+}
+
+.nav__link--active::after {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .nav__link:hover {
+    color: var(--color-paper);
+  }
+}
+
+/* Ниже 1024 пункты меню не помещаются в строку: навигация уходит в нижнюю панель. */
+@media (max-width: 1023px) {
+  .header {
+    position: absolute;
+  }
+
+  .header__nav,
+  .header__search {
+    display: none;
+  }
+
+  .logo__mark {
+    width: 40px;
+    height: 31px;
+  }
+
+  .logo__word {
+    width: 118px;
+    height: 22px;
+  }
+}
+
+.dock {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .dock {
+    position: fixed;
+    z-index: 50;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    height: calc(var(--dock-h) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    border-top: 1px solid var(--color-paper-line);
+    background: var(--color-forest);
+    color: var(--color-paper);
+  }
+}
+
+/* Пять равных кнопок «значок над подписью», как в приложениях магазинов. */
+.dock__button {
+  display: flex;
+  flex: 0 1 136px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  color: var(--color-paper-muted);
+  transition: color var(--transition);
+}
+
+.dock__button--active {
+  color: var(--color-paper);
+}
+
+.dock__button:focus-visible {
+  outline-offset: -3px;
+}
+
+.dock__icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.dock__button--active .dock__icon {
+  stroke-width: 2;
+}
+
+.dock__label {
+  font: 500 11px / 1 var(--font-text);
+  white-space: nowrap;
+}
+
+.footer {
+  padding-block: clamp(48px, 6vw, 88px) clamp(28px, 3vw, 44px);
+  border-top: 1px solid var(--color-paper-line);
+  background: var(--color-forest);
+  color: var(--color-paper);
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(28px, 4vw, 72px);
+}
+
+.footer__brand {
+  display: flex;
+  flex: 1 1 240px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.footer__slogan {
+  color: var(--color-gold);
+}
+
+.footer__nav {
+  display: flex;
+  flex: 1 1 200px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.footer__col {
+  display: flex;
+  flex: 1 1 220px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.footer__heading {
+  padding-bottom: 6px;
+  color: var(--color-gold);
+  font: 500 12px / 1 var(--font-text);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+
+.footer__text {
+  max-width: 22em;
+  color: var(--color-paper-muted);
+}
+
+.footer__link {
+  padding: 6px 0;
+  transition: color var(--transition);
+}
+
+@media (hover: hover) {
+  .footer__link:hover {
+    color: var(--color-gold);
+  }
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: clamp(36px, 5vw, 72px);
+  padding-top: clamp(24px, 3vw, 40px);
+  border-top: 1px solid var(--color-paper-line);
+}
+
+.footer__marks {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 3vw, 48px);
+}
+
+.footer__sign {
+  width: auto;
+  height: 56px;
+  fill: var(--color-paper);
+}
+
+.footer__copy {
+  color: var(--color-paper-muted);
+  font-size: var(--fs-small);
+}
