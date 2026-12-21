@@ -285,6 +285,13 @@
   text-transform: uppercase;
 }
 
+/* Четыре карточки в ряд узкие: «Оригинальный» входит только с кеглем от ширины окна. */
+@media (min-width: 1024px) {
+  .object__title {
+    font-size: min(1.5vw, 24px);
+  }
+}
+
 .object__text {
   color: var(--text-muted);
   font-size: 15px;

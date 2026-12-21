@@ -23,16 +23,16 @@
   --line: var(--color-paper-line);
   --accent: var(--color-leaf);
 
-  --font-head: 'Finlandica', 'Arial Narrow', Arial, sans-serif;
-  --font-text: 'Golos Text', Arial, sans-serif;
+  --font-head: 'AA Stetica', Arial, sans-serif;
+  --font-text: 'AA Stetica', Arial, sans-serif;
 
   --fs-h2: clamp(32px, 4.2vw, 64px);
-  --fs-h3: clamp(21px, 1.8vw, 28px);
+  --fs-h3: clamp(20px, 1.62vw, 26px);
   --fs-lead: clamp(17px, 1.35vw, 21px);
   --fs-body: clamp(15px, 1.1vw, 17px);
   --fs-small: 14px;
   --fs-caption: 13px;
-  --track-head: 0.02em;
+  --track-head: 0;
   --track-caps: 0.1em;
 
   /* На повёрнутом телефоне поле не меньше выреза экрана. */
