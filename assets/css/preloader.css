@@ -1,0 +1,81 @@
+/* Прелоадер: ряд ёлок на зелёной шторке, потом шторка уходит вверх и открывает первый экран.
+   Работает без скрипта и снимается по времени, поэтому на плохой сети страница под ним не застревает. */
+
+.preloader {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-sage);
+  color: var(--color-paper);
+  pointer-events: none;
+  animation: preloader-leave 0.7s cubic-bezier(0.7, 0, 0.3, 1) 1.3s forwards;
+}
+
+.preloader__forest {
+  width: clamp(190px, 17vw, 300px);
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+}
+
+/* Ёлки поднимаются по очереди слева направо, номер ёлки в --i. */
+.preloader__tree {
+  --i: 0;
+  animation: preloader-tree 0.5s ease-out calc(var(--i) * 0.09s) backwards;
+}
+
+.preloader__tree:nth-child(2) {
+  --i: 1;
+}
+
+.preloader__tree:nth-child(3) {
+  --i: 2;
+}
+
+.preloader__tree:nth-child(4) {
+  --i: 3;
+}
+
+.preloader__tree:nth-child(5) {
+  --i: 4;
+}
+
+.preloader__tree:nth-child(6) {
+  --i: 5;
+}
+
+.preloader__tree:nth-child(7) {
+  --i: 6;
+}
+
+.preloader__edge {
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 0;
+  width: 100%;
+  fill: var(--color-sage);
+}
+
+@keyframes preloader-tree {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Зигзаг под шторкой высотой 5% ширины окна, вместе с ней за край уходит и он. */
+@keyframes preloader-leave {
+  to {
+    transform: translateY(calc(-100% - 5.2vw));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader {
+    display: none;
+  }
+}
