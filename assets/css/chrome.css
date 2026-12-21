@@ -70,7 +70,7 @@
   bottom: 6px;
   left: 0;
   height: 1px;
-  background: var(--color-gold);
+  background: var(--color-leaf);
   opacity: 0;
   transition: opacity var(--transition);
   content: "";
@@ -195,7 +195,7 @@
 }
 
 .footer__slogan {
-  color: var(--color-gold);
+  color: var(--color-leaf);
 }
 
 .footer__nav {
@@ -216,7 +216,7 @@
 
 .footer__heading {
   padding-bottom: 6px;
-  color: var(--color-gold);
+  color: var(--color-leaf);
   font: 500 12px / 1 var(--font-text);
   letter-spacing: var(--track-caps);
   text-transform: uppercase;
@@ -234,7 +234,7 @@
 
 @media (hover: hover) {
   .footer__link:hover {
-    color: var(--color-gold);
+    color: var(--color-leaf);
   }
 }
 

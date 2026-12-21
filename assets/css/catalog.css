@@ -60,7 +60,7 @@
 
 @media (hover: hover) {
   .species__card:hover {
-    border-color: var(--color-gold);
+    border-color: var(--color-leaf);
   }
 }
 
@@ -119,7 +119,7 @@
 
 @media (hover: hover) {
   .format:hover {
-    color: var(--color-gold);
+    color: var(--color-leaf);
   }
 }
 
@@ -208,7 +208,7 @@
   top: 0;
   right: 0;
   left: 0;
-  border: 2px solid var(--color-gold);
+  border: 2px solid var(--color-leaf);
   aspect-ratio: 4 / 5;
   opacity: 0;
   pointer-events: none;

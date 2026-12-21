@@ -192,7 +192,7 @@
 
 @media (hover: hover) {
   .quick__link:hover {
-    color: var(--color-gold);
+    color: var(--color-leaf);
   }
 }
 

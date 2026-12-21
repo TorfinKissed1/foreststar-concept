@@ -206,6 +206,7 @@
 }
 
 .spirit__sub {
+  color: var(--color-leaf);
   font: 500 var(--fs-h3) / 1 var(--font-head);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -251,7 +252,7 @@
 .mission__item::before {
   flex: none;
   width: 1.6em;
-  color: var(--color-paper-muted);
+  color: var(--color-leaf);
   font: 500 20px / 1.3 var(--font-text);
   content: counter(mission, decimal-leading-zero);
 }

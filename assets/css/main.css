@@ -8,6 +8,8 @@
   --color-paper: #f4f1ea;
   --color-paper-deep: #ebe5d9;
   --color-gold: #aa937b;
+  /* Осветлённый --color-sage: на тёмном фоне сам он почти не читается. */
+  --color-leaf: #94b08d;
 
   --color-paper-muted: rgba(244, 241, 234, 0.72);
   --color-paper-line: rgba(244, 241, 234, 0.18);
@@ -19,7 +21,7 @@
   /* Тёмная тема по умолчанию; бумажные секции переопределяют эти три значения. */
   --text-muted: var(--color-paper-muted);
   --line: var(--color-paper-line);
-  --accent: var(--color-gold);
+  --accent: var(--color-leaf);
 
   --font-head: 'Finlandica', 'Arial Narrow', Arial, sans-serif;
   --font-text: 'Golos Text', Arial, sans-serif;
@@ -262,7 +264,7 @@ address {
 
 @media (hover: hover) {
   .button--light:hover {
-    background: var(--color-gold);
+    background: var(--color-leaf);
   }
 
   .button--line-light:hover {
