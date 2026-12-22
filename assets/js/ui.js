@@ -100,12 +100,13 @@
 
   // Пока на первом экране виден крупный логотип, маленький в шапке спрятан: два одинаковых рядом не нужны.
   function initHeroLogo() {
-    if (!('IntersectionObserver' in window)) return;
+    const logo = document.querySelector('[data-hero-logo]');
+    if (!logo || !('IntersectionObserver' in window)) return;
     const header = document.querySelector('[data-header]');
     const observer = new IntersectionObserver(function (entries) {
       header.classList.toggle('header--bare', entries[entries.length - 1].isIntersecting);
     }, { rootMargin: '-' + header.offsetHeight + 'px 0px 0px 0px' });
-    observer.observe(document.querySelector('[data-hero-logo]'));
+    observer.observe(logo);
   }
 
   function initNavSpy() {

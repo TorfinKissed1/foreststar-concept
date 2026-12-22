@@ -1,0 +1,374 @@
+/* Первый экран: рассветный лес, перед ним пол ёлкой. Лес это обычная картинка, пол рисует hero-floor.js на холсте поверх неё. */
+
+.hero {
+  /* Единица раскладки: от ширины экрана, на низких окнах от высоты. */
+  --u: min(1vw, 1.75vh);
+  --quick-h: 76px;
+  --hero-h: max(100vh, 620px);
+  /* Линия, где лес встречается с полом, и её место на снимке. Эти же доли снимка записаны в hero-floor.js. */
+  --horizon: calc(var(--hero-h) * 0.57);
+  --photo-horizon: 0.688;
+  --photo-h: max(58.5vw, calc(var(--horizon) * 1.48));
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: var(--hero-h);
+  padding-top: var(--header-h);
+  overflow: hidden;
+  background: var(--color-forest);
+  color: var(--color-paper);
+}
+
+@supports (height: 1svh) {
+  .hero {
+    --u: min(1vw, 1.75svh);
+    --hero-h: max(100svh, 620px);
+  }
+}
+
+/* Тень слева держит контраст текста над светлыми планками и туманом. */
+.hero::before {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(17, 37, 32, 0.86), rgba(17, 37, 32, 0.62) 32%, rgba(17, 37, 32, 0) 60%),
+    linear-gradient(180deg, rgba(17, 37, 32, 0.6), rgba(17, 37, 32, 0) 22%);
+  content: "";
+  pointer-events: none;
+}
+
+.hero__stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero__photo {
+  position: absolute;
+  top: calc(var(--horizon) - var(--photo-h) * var(--photo-horizon));
+  left: 50%;
+  width: auto;
+  max-width: none;
+  height: var(--photo-h);
+  aspect-ratio: 16 / 9;
+  transform: translateX(calc(-50% + var(--shift, 0px)));
+}
+
+.hero__floor {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Готовый пол для страницы без скриптов и без WebGL: верх картинки это горизонт. */
+.hero__still {
+  position: absolute;
+  top: var(--horizon);
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: calc(100% - var(--horizon));
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Логотип стоит в тёмной части леса справа от солнца. */
+.hero__logo {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--header-h) + 5 * var(--u));
+  right: calc(var(--gutter) + 9 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(1.3 * var(--u));
+  width: calc(20 * var(--u));
+  transform: translateX(50%);
+  fill: var(--color-paper);
+}
+
+.hero__logo-mark {
+  width: 63%;
+}
+
+.hero__logo-word {
+  width: 100%;
+}
+
+/* Ниже 1024 крупному логотипу нет места, остаётся маленький в шапке. */
+@media (max-width: 1023px), (max-aspect-ratio: 1/1) {
+  .hero__logo {
+    display: none;
+  }
+}
+
+.hero__content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(2 * var(--u));
+  width: calc(56 * var(--u) + var(--gutter));
+  max-width: 100%;
+  padding: calc(3 * var(--u)) 0 0 var(--gutter);
+}
+
+.hero__title {
+  font: 500 clamp(34px, calc(4.1 * var(--u)), 84px) / 1.02 var(--font-head);
+  letter-spacing: var(--track-head);
+  text-transform: uppercase;
+}
+
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  max-width: max(calc(37 * var(--u)), 400px);
+  color: var(--color-paper-muted);
+  font-size: clamp(15px, calc(1.35 * var(--u)), 20px);
+  line-height: 1.5;
+}
+
+/* Цена и название города не рвутся на дроби и дефисе. */
+.hero__nowrap {
+  white-space: nowrap;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: calc(1.6 * var(--u));
+}
+
+.hero__quick {
+  position: relative;
+  z-index: 3;
+  margin-top: auto;
+}
+
+.quick {
+  display: flex;
+  flex: none;
+  height: var(--quick-h);
+  padding: 0 var(--gutter);
+  border-top: 1px solid var(--color-paper-line);
+  background: rgba(17, 37, 32, 0.72);
+}
+
+.quick__link {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 0 clamp(12px, 1.6vw, 28px);
+  border-left: 1px solid var(--color-paper-line);
+  transition: color var(--transition);
+}
+
+.quick__link:focus-visible {
+  outline-offset: -2px;
+}
+
+.quick__link:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.quick__name {
+  font: 500 clamp(17px, 1.45vw, 23px) / 1 var(--font-head);
+  letter-spacing: var(--track-head);
+  text-transform: uppercase;
+}
+
+.quick__note {
+  color: var(--color-paper-muted);
+  font-size: var(--fs-caption);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Полоска отмеряет, сколько ещё лежит эта порода; когда дорисуется, скрипт меняет пол. */
+.quick__line {
+  position: absolute;
+  top: -1px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--color-leaf);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.quick__link--shown .quick__line {
+  animation: quick-line 8s linear forwards paused;
+}
+
+.quick--running .quick__line {
+  animation-play-state: running;
+}
+
+/* Порода под указателем не сменяется: полоска стоит целой. */
+.quick--held .quick__line {
+  animation-play-state: paused;
+}
+
+@keyframes quick-line {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (hover: hover) {
+  .quick__link:hover {
+    color: var(--color-leaf);
+  }
+}
+
+/* Низкое окно ноутбука: текст собран плотнее, иначе кнопки ложатся на левый зигзаг. */
+@media (min-aspect-ratio: 1/1) and (max-height: 800px) {
+  .hero__content {
+    gap: calc(1.4 * var(--u));
+    padding-top: calc(1.6 * var(--u));
+  }
+
+  .hero__text {
+    max-width: calc(40 * var(--u));
+    font-size: clamp(14px, calc(1.2 * var(--u)), 20px);
+  }
+
+  .hero__actions {
+    padding-top: 0;
+  }
+
+  .hero__button {
+    min-height: 44px;
+    padding: 0 20px;
+  }
+}
+
+/* Узкий или вытянутый вверх экран: текст сверху на тёмных кронах, горизонт сразу под кнопками, пол занимает остаток высоты. */
+@media (max-width: 880px), (max-aspect-ratio: 1/1) {
+  .hero {
+    --quick-h: 68px;
+    --hero-h: calc(100vh - var(--dock-h));
+    --horizon: 0px;
+    --photo-horizon: 0.712;
+    --photo-h: max(196vw, 100vh);
+  }
+
+  .hero::before {
+    background: linear-gradient(180deg, rgba(17, 37, 32, 0.72), rgba(17, 37, 32, 0.5) 50%, rgba(17, 37, 32, 0) 74%);
+  }
+
+  .hero__content {
+    order: 1;
+    gap: 14px;
+    width: auto;
+    padding: 18px var(--gutter) 0;
+  }
+
+  .hero__title {
+    font-size: clamp(30px, 8.4vw, 60px);
+  }
+
+  .hero__text {
+    max-width: 34em;
+    font-size: clamp(15px, 2.2vw, 19px);
+  }
+
+  .hero__actions {
+    padding-top: 4px;
+  }
+
+  .hero__stage {
+    position: relative;
+    inset: auto;
+    flex: 1 1 0;
+    order: 2;
+    min-height: 150px;
+  }
+
+  .hero__photo {
+    aspect-ratio: 9 / 16;
+  }
+
+  .hero__quick {
+    order: 3;
+    margin-top: 0;
+  }
+
+  .quick {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .quick::-webkit-scrollbar {
+    display: none;
+  }
+
+  .quick__link {
+    flex: 1 0 auto;
+    padding: 0 12px;
+  }
+
+  .quick__brand {
+    display: block;
+    padding-top: 3px;
+    font-size: var(--fs-caption);
+  }
+}
+
+@supports (height: 1svh) {
+  @media (max-width: 880px), (max-aspect-ratio: 1/1) {
+    .hero {
+      --hero-h: calc(100svh - var(--dock-h) - env(safe-area-inset-bottom, 0px));
+    }
+  }
+}
+
+/* Невысокий телефон: текст мельче, чтобы пол и полоса пород остались на экране. */
+@media (max-width: 880px) and (max-height: 700px) {
+  .hero__title {
+    font-size: clamp(28px, 7.4vw, 60px);
+  }
+
+  .hero__text {
+    font-size: 14px;
+  }
+
+  .hero__stage {
+    min-height: 100px;
+  }
+}
+
+/* Две кнопки делят строку по длине подписи: «Смотреть каталог» остаётся в одну строку. */
+@media (max-width: 480px) {
+  .hero__actions {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .hero__button {
+    flex: 1 1 auto;
+    padding: 0 10px;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero__button {
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+}

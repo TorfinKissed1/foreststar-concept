@@ -1,0 +1,422 @@
+/* Первый экран: комната на всю ширину, пол в ней меняется по образцам из лотка под ней. */
+
+.room {
+  --title: min(4.5vw, 8.4vh, 5.5rem);
+  /* Высота текста на стене: по ней кадр сдвигается вниз, чтобы линия пола не заходила под кнопки. */
+  --wall: calc(var(--title) * 3.12 + 214px);
+  --front: 78px;
+  /* Тёмная полоса под шапкой: на светлой стене её светлые буквы не читаются. */
+  border-top: var(--header-h) solid var(--color-forest);
+  background: var(--color-paper);
+  color: var(--color-forest);
+}
+
+.room__stage {
+  position: relative;
+  overflow: hidden;
+  height: calc(100vh - var(--header-h) - var(--front));
+  height: calc(100svh - var(--header-h) - var(--front));
+  min-height: calc(var(--wall) + 190px);
+  max-height: 1240px;
+  container-type: size;
+}
+
+/* Кадр накрывает сцену целиком и прижат к правому нижнему углу: там окно, кресло и пол. */
+.room__scene {
+  --scene: max(100cqh, 56.25cqw);
+
+  position: absolute;
+  z-index: 0;
+  right: 0;
+  bottom: min(0px, 100cqh - var(--wall) - 0.4 * var(--scene));
+  width: calc(var(--scene) * 16 / 9);
+  aspect-ratio: 16 / 9;
+}
+
+.room__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.room__floor {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40%;
+}
+
+.room__title,
+.room__text {
+  position: relative;
+  z-index: 1;
+  margin-left: var(--gutter);
+}
+
+.room__title {
+  max-width: min(11.4em, 52cqw);
+  padding-top: clamp(18px, 100cqh - var(--wall) - 41cqw, 76px);
+  font-size: var(--title);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.028em;
+  text-wrap: wrap;
+}
+
+.room__text {
+  max-width: min(500px, 46cqw);
+  margin-top: 18px;
+}
+
+.room__lead {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.room__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+/* Лоток: образцы стоят за бумажной стенкой и выглядывают на пол, выбранный вытянут выше. */
+.tray {
+  position: relative;
+  z-index: 2;
+  background: var(--color-paper);
+}
+
+.tray__inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: clamp(20px, 2.4vw, 48px);
+  height: var(--front);
+  padding-inline: var(--gutter);
+}
+
+.tray__groups {
+  --sample: clamp(22px, 2.1vw, 42px);
+
+  display: flex;
+  gap: clamp(16px, 2.2vw, 40px);
+}
+
+.tray__samples {
+  display: flex;
+  gap: 3px;
+  height: 66px;
+  margin-top: -66px;
+  /* Снизу образцы закрыты стенкой лотка, сверху им оставлено место подняться. */
+  clip-path: inset(-60px -4px 0 -4px);
+}
+
+.sample {
+  position: relative;
+  flex: none;
+  width: var(--sample);
+  height: 66px;
+}
+
+.sample__face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  background: url("../img/room/samples.webp") calc(var(--cell) / 22 * 100%) 0 / 2300% auto no-repeat;
+  transition: transform 0.35s ease-out;
+}
+
+.sample--active .sample__face {
+  transform: translateY(-26px);
+}
+
+/* При открытии страницы образцы поднимаются из лотка слева направо. */
+@media (prefers-reduced-motion: no-preference) {
+  .sample__face {
+    animation: sample-rise 0.6s cubic-bezier(0.3, 0.9, 0.3, 1) calc(0.25s + var(--cell) * 0.022s) backwards;
+  }
+}
+
+@keyframes sample-rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.sample__name {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sample:focus-visible {
+  outline-offset: -2px;
+}
+
+.tray__link {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: max-content;
+  padding-block: 16px;
+  font-size: var(--fs-small);
+  line-height: 1.25;
+  transition: color var(--transition);
+}
+
+.tray__count {
+  color: var(--color-sage);
+}
+
+@media (hover: hover) {
+  .sample:not(.sample--active):hover .sample__face {
+    transform: translateY(-12px);
+  }
+
+  .tray__link:hover {
+    color: var(--color-sage);
+  }
+}
+
+.room__offer {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(24px, 4vw, 80px);
+  max-width: 1760px;
+  margin-inline: auto;
+  padding: clamp(64px, 8vw, 136px) var(--gutter) 0;
+}
+
+.room__price {
+  flex: none;
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.room__terms {
+  max-width: 30em;
+  font-size: var(--fs-lead);
+  font-weight: 400;
+  line-height: 1.42;
+}
+
+@media (min-width: 1024px) and (max-height: 800px) {
+  .room {
+    --front: 70px;
+  }
+
+  .room__text {
+    margin-top: 14px;
+  }
+
+  .room__actions {
+    margin-top: 16px;
+  }
+
+  .room__lead {
+    font-size: var(--fs-small);
+  }
+}
+
+/* Невысокий ноутбук: заголовок в две строки, иначе этикетка уходит под край экрана. */
+@media (min-width: 1024px) and (max-height: 760px) {
+  .room {
+    --title: min(3.6vw, 7.6vh);
+    --wall: calc(var(--title) * 2.08 + 200px);
+  }
+
+  .room__title {
+    max-width: 14em;
+  }
+}
+
+@media (max-width: 1240px) {
+  .tray__groups {
+    --sample: 1.9vw;
+
+    gap: 16px;
+  }
+
+  .tray__link {
+    font-size: var(--fs-caption);
+  }
+}
+
+/* Одна колонка: заголовок, комната, образцы, этикетка, текст с кнопками. */
+@media (max-width: 1023px) {
+  .room {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .room__stage {
+    display: contents;
+  }
+
+  .room__title,
+  .room__text {
+    max-width: none;
+    margin-right: var(--gutter);
+  }
+
+  .room__title {
+    max-width: 14em;
+    padding-top: clamp(16px, 2.6vw, 28px);
+    font-size: clamp(1.875rem, 8.2vw, 4rem);
+  }
+
+  /* Кадр во всю ширину; на низком экране он подрезан сверху, чтобы образцы остались на виду. */
+  .room__scene {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    order: 1;
+    overflow: hidden;
+    width: 100%;
+    height: clamp(340px, calc(100svh - 316px), 56.25vw);
+    margin-top: clamp(16px, 3vw, 32px);
+    aspect-ratio: auto;
+  }
+
+  .room__photo {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .room__floor {
+    height: auto;
+    aspect-ratio: 40 / 9;
+  }
+
+  .tray {
+    order: 2;
+  }
+
+  .room__text {
+    order: 3;
+    margin-top: 32px;
+  }
+
+  .room__lead {
+    max-width: 34em;
+    font-size: var(--fs-lead);
+    font-weight: 400;
+    line-height: 1.42;
+  }
+
+  .room__offer {
+    order: 4;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    width: 100%;
+    padding-top: 64px;
+  }
+
+  /* Образцы листаются пальцем вместе с подписями пород. */
+  .tray__inner {
+    flex-direction: column;
+    gap: 0;
+    height: auto;
+    padding-inline: 0;
+  }
+
+  .tray__groups {
+    --sample: 46px;
+
+    align-self: stretch;
+    gap: 28px;
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-padding-inline: var(--gutter);
+    overscroll-behavior-x: contain;
+  }
+
+  .tray__groups::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Образцы заходят на пол комнаты; без скрипта их нет, и подписи пород остаются под снимком. */
+  .tray__groups--live {
+    margin-top: -112px;
+    padding-top: 44px;
+  }
+
+  .tray__samples {
+    height: 68px;
+    margin-top: 0;
+  }
+
+  .sample {
+    height: 68px;
+  }
+
+  .sample__face {
+    height: 130px;
+  }
+
+  .tray__link {
+    padding-block: 12px 16px;
+    font-size: var(--fs-small);
+  }
+}
+
+/* У телефона свой кадр, 4:5. */
+@media (max-width: 768px) {
+  .room__scene {
+    height: clamp(340px, calc(100svh - 392px), 125vw);
+  }
+
+  .room__photo {
+    aspect-ratio: 4 / 5;
+  }
+
+  .room__floor {
+    aspect-ratio: 960 / 567;
+  }
+}
+
+@media (max-width: 480px) {
+  .room__actions {
+    flex-direction: column;
+  }
+}
+
+.room__button {
+  background: var(--color-forest);
+  color: var(--color-paper);
+}
+
+.room__button--line {
+  border-color: var(--color-forest);
+  background: transparent;
+  color: var(--color-forest);
+}
+
+.room__nowrap {
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .room__button:hover {
+    background: var(--color-sage);
+  }
+
+  .room__button--line:hover {
+    background: var(--color-forest);
+    color: var(--color-paper);
+  }
+}

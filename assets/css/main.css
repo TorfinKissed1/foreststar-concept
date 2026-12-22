@@ -452,3 +452,8 @@ address {
     opacity: 1;
   }
 }
+
+/* Переход по закладке ведёт на #top: прелоадер второй раз не играет. */
+html:has(main:target) .preloader {
+  display: none;
+}
