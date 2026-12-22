@@ -95,7 +95,7 @@
     const track = root.querySelector('[data-ribbon-track]');
     return {
       track: track,
-      cards: Array.from(track.querySelectorAll('[data-decor]')),
+      cards: Array.from(track.children),
       chips: Array.from(root.querySelectorAll('[data-filter]')),
       prev: root.querySelector('[data-ribbon-prev]'),
       next: root.querySelector('[data-ribbon-next]'),
@@ -193,27 +193,38 @@
     window.addEventListener('pointercancel', stop);
   }
 
-  function initRibbon() {
-    const root = document.querySelector('[data-ribbon]');
-    if (!root) return;
+  // Стрелки и перетаскивание, общие для лент декоров и отзывов.
+  function wireRibbon(root) {
     const ribbon = readRibbon(root);
     const sync = function () { syncArrows(ribbon); };
-    root.querySelector('[data-ribbon-filters]').hidden = false;
     root.querySelector('[data-ribbon-arrows]').hidden = false;
-    ribbon.chips.forEach(function (chip) {
-      chip.addEventListener('click', function () { setFilter(ribbon, chip.getAttribute('data-filter'), false); });
-    });
     ribbon.prev.addEventListener('click', function () { stepRibbon(ribbon, -1); });
     ribbon.next.addEventListener('click', function () { stepRibbon(ribbon, 1); });
     ribbon.track.addEventListener('scroll', sync, { passive: true });
     window.addEventListener('resize', sync);
+    initDrag(ribbon.track);
+    sync();
+    return ribbon;
+  }
+
+  function initReviews() {
+    const root = document.querySelector('[data-reviews]');
+    if (root) wireRibbon(root);
+  }
+
+  function initRibbon() {
+    const root = document.querySelector('[data-ribbon]');
+    if (!root) return;
+    const ribbon = wireRibbon(root);
+    root.querySelector('[data-ribbon-filters]').hidden = false;
+    ribbon.chips.forEach(function (chip) {
+      chip.addEventListener('click', function () { setFilter(ribbon, chip.getAttribute('data-filter'), false); });
+    });
     // Ссылки пород и форматов ведут к ленте и сразу ставят её фильтр.
     document.querySelectorAll('[data-filter-link]').forEach(function (link) {
       link.addEventListener('click', function () { setFilter(ribbon, link.getAttribute('data-filter-link'), true); });
     });
     document.addEventListener('decor:show', function (event) { showDecor(ribbon, event.detail); });
-    initDrag(ribbon.track);
-    sync();
   }
 
   function initScheme() {
@@ -296,6 +307,7 @@
   initClips();
   initVideos();
   initRibbon();
+  initReviews();
   initScheme();
   initFaq();
 })();

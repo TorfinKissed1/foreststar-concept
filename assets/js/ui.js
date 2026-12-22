@@ -13,6 +13,7 @@
     { title: 'Селекции', meta: 'Экстра, Прайм, Прованс', hash: '#selections', words: 'сучки заболонь' },
     { title: 'Каталог', meta: 'Породы, форматы, декоры', hash: '#catalog', words: 'дуб ясень орех палуба ёлка версаль' },
     { title: 'Объекты', meta: 'Торонто, Ванкувер', hash: '#objects', words: 'one york cascade city' },
+    { title: 'Отзывы', meta: 'Что говорят клиенты', hash: '#reviews', words: 'клиенты мнения' },
     { title: 'Где купить', meta: '25 салонов в пяти городах', hash: '#where', words: 'салоны партнёры карта москва санкт-петербург екатеринбург ростов сочи' },
     { title: 'Сертификаты', meta: 'FSC, FloorScore', hash: '#certificates', words: 'environmental choice' },
     { title: 'Укладка и уход', meta: 'Ремонт, уборка, микроклимат', hash: '#care', words: 'влажность' },
@@ -23,7 +24,7 @@
   const NAV_BY_TITLE = {
     'hero-title': '#top', 'advantages-title': '#advantages', 'company-title': '#company', 'spirit-title': '#company',
     'board-title': '#catalog', 'selections-title': '#catalog', 'catalog-title': '#catalog', 'objects-title': '#catalog',
-    'where-title': '#where', 'certificates-title': '#info', 'care-title': '#info', 'faq-title': '#info'
+    'reviews-title': '#catalog', 'where-title': '#where', 'certificates-title': '#info', 'care-title': '#info', 'faq-title': '#info'
   };
   const START_DECORS = 8;
   const SWIPE_CLOSE = 72;
