@@ -227,52 +227,6 @@
     document.addEventListener('decor:show', function (event) { showDecor(ribbon, event.detail); });
   }
 
-  function initScheme() {
-    const scheme = document.querySelector('[data-scheme]');
-    if (!scheme) return;
-    const buttons = Array.from(document.querySelectorAll('[data-layer]'));
-    const marks = Array.from(scheme.querySelectorAll('[data-scheme-mark]'));
-    const layers = Array.from(scheme.querySelectorAll('[data-scheme-layer]'));
-    let pinned = '';
-
-    function show(id) {
-      scheme.classList.toggle('scheme--focus', id !== '');
-      layers.forEach(function (layer) {
-        layer.classList.toggle('scheme__layer--active', layer.getAttribute('data-scheme-layer') === id);
-      });
-      marks.forEach(function (mark) {
-        mark.classList.toggle('scheme__mark--active', mark.getAttribute('data-scheme-mark') === id);
-      });
-      buttons.forEach(function (button) {
-        button.classList.toggle('layer--active', button.getAttribute('data-layer') === id);
-      });
-    }
-
-    function pin(id) {
-      pinned = pinned === id ? '' : id;
-      buttons.forEach(function (button) {
-        button.setAttribute('aria-pressed', String(button.getAttribute('data-layer') === pinned));
-      });
-      show(pinned);
-    }
-
-    buttons.forEach(function (button) {
-      const id = button.getAttribute('data-layer');
-      button.setAttribute('aria-pressed', 'false');
-      button.addEventListener('click', function () { pin(id); });
-      // Наведение мышью показывает слой на время, нажатие закрепляет его.
-      button.addEventListener('pointerenter', function (event) {
-        if (event.pointerType === 'mouse') show(id);
-      });
-      button.addEventListener('pointerleave', function (event) {
-        if (event.pointerType === 'mouse') show(pinned);
-      });
-    });
-    marks.forEach(function (mark) {
-      mark.addEventListener('click', function () { pin(mark.getAttribute('data-scheme-mark')); });
-    });
-  }
-
   // Высоту вопроса ведёт скрипт: сам details раскрывается и схлопывается рывком.
   // Повторное нажатие посреди движения разворачивает его с того же места.
   function toggleAnswer(item) {
@@ -308,6 +262,5 @@
   initVideos();
   initRibbon();
   initReviews();
-  initScheme();
   initFaq();
 })();

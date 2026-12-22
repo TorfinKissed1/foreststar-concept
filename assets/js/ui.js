@@ -9,8 +9,7 @@
   const SECTIONS = [
     { title: 'Преимущества FOREST STAR', meta: 'Конструкция, экологичность, покрытие', hash: '#advantages', words: 'стабильная геометрия безопасность формальдегид износостойкое' },
     { title: 'О компании', meta: 'Производство, цифры, миссия', hash: '#company', words: 'форестар рус vidar циндао завод дух природы' },
-    { title: 'Паркет', meta: 'Строение доски', hash: '#parquet', words: 'слои лак bona клей dynea фанера толщина' },
-    { title: 'Селекции', meta: 'Экстра, Прайм, Прованс', hash: '#selections', words: 'сучки заболонь' },
+    { title: 'Технологии FOREST STAR', meta: 'Пиленый слой, браширование, селекции, размеры', hash: '#technology', words: 'паркет доска экстра прайм шлифовка шип-паз замок click толщина длина ширина' },
     { title: 'Каталог', meta: 'Породы, форматы, декоры', hash: '#catalog', words: 'дуб ясень орех палуба ёлка версаль' },
     { title: 'Объекты', meta: 'Торонто, Ванкувер', hash: '#objects', words: 'one york cascade city' },
     { title: 'Отзывы', meta: 'Что говорят клиенты', hash: '#reviews', words: 'клиенты мнения' },
@@ -23,7 +22,7 @@
   // У каждой секции есть пункт меню: при прокрутке подсветка идёт слева направо и не гаснет.
   const NAV_BY_TITLE = {
     'hero-title': '#top', 'advantages-title': '#advantages', 'company-title': '#company',
-    'board-title': '#catalog', 'selections-title': '#catalog', 'catalog-title': '#catalog', 'objects-title': '#catalog',
+    'technology-title': '#technology', 'catalog-title': '#catalog', 'objects-title': '#catalog',
     'reviews-title': '#catalog', 'where-title': '#where', 'certificates-title': '#info', 'care-title': '#info', 'faq-title': '#info'
   };
   const START_DECORS = 8;
