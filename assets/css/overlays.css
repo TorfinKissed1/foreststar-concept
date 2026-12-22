@@ -1,4 +1,4 @@
-/* Окна поверх страницы: лист меню на телефоне и просмотр ролика. */
+/* Окна поверх страницы: лист меню на телефоне, поиск и просмотр ролика. */
 
 /* Лист меню: открытие ключевыми кадрами, потому что переходы на [open] в WebKit не срабатывают. */
 .sheet {
@@ -107,6 +107,220 @@
 @keyframes veil-out {
   to {
     opacity: 0;
+  }
+}
+
+/* Поиск: панель сверху, на телефоне во весь экран, чтобы клавиатура не закрывала поле. */
+.search {
+  position: fixed;
+  inset: 0 0 auto;
+  width: 100%;
+  max-width: none;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-paper-line);
+  background: var(--color-forest);
+  color: var(--color-paper);
+}
+
+.search::backdrop {
+  background: rgba(17, 37, 32, 0.6);
+}
+
+.search[open] {
+  animation: search-in 0.3s ease-out;
+}
+
+.search[open]::backdrop {
+  animation: veil-in 0.3s ease-out;
+}
+
+.search--closing[open] {
+  animation: search-out 0.22s ease-in forwards;
+}
+
+.search--closing[open]::backdrop {
+  animation: veil-out 0.22s ease-in forwards;
+}
+
+@keyframes search-in {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes search-out {
+  to {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+.search__panel {
+  display: flex;
+  flex-direction: column;
+  max-width: 1040px;
+  max-height: 100dvh;
+  margin: 0 auto;
+  padding: 10px var(--gutter) 28px;
+}
+
+.search__bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  border-bottom: 1px solid var(--color-paper-line);
+  transition: border-color var(--transition);
+}
+
+.search__bar:focus-within {
+  border-bottom-color: var(--color-leaf);
+}
+
+.search__icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--color-leaf);
+  stroke-width: 1.5;
+}
+
+/* Поле без кольца фокуса: курсор и цвет линии под строкой показывают, что оно активно. */
+.search__input {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: 400 clamp(18px, 1.6vw, 24px) / 1.2 var(--font-text);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search__input:focus-visible {
+  outline: none;
+}
+
+.search__input::placeholder {
+  color: var(--color-paper-muted);
+}
+
+/* Свой крестик закрывает окно, системный у поля лишний. Часть сборок WebKit рисует его картинкой, поэтому display. */
+.search__input::-webkit-search-cancel-button,
+.search__input::-webkit-search-decoration {
+  display: none;
+}
+
+.search__results {
+  display: flex;
+  flex: 1 1 auto;
+  gap: clamp(24px, 4vw, 64px);
+  min-height: 0;
+  padding-top: 22px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.search__results::-webkit-scrollbar {
+  display: none;
+}
+
+.search__group {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.search__heading {
+  padding-bottom: 8px;
+  color: var(--color-leaf);
+  font: 500 12px / 1 var(--font-text);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+
+.search__item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-paper-line);
+  text-align: left;
+  transition: color var(--transition);
+}
+
+.search__item:focus-visible {
+  outline-offset: -2px;
+}
+
+.search__name {
+  font-size: 17px;
+}
+
+.search__meta {
+  color: var(--color-paper-muted);
+  font-size: var(--fs-small);
+  text-align: right;
+}
+
+.search__empty {
+  flex: 1 1 auto;
+  padding: 56px 0;
+  color: var(--color-paper-muted);
+  text-align: center;
+}
+
+@media (hover: hover) {
+  .search__item:hover {
+    color: var(--color-leaf);
+  }
+}
+
+@media (max-width: 768px) {
+  .search {
+    inset: 0;
+    height: 100dvh;
+    border-bottom: 0;
+  }
+
+  .search__panel {
+    height: 100%;
+    padding-bottom: 0;
+  }
+
+  .search__results {
+    flex-direction: column;
+    gap: 28px;
+    padding-bottom: 28px;
+  }
+
+  .search__group {
+    flex: none;
+  }
+}
+
+/* На узком экране название и подпись не делят строку: подпись уходит под название. */
+@media (max-width: 480px) {
+  .search__item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .search__meta {
+    text-align: left;
   }
 }
 

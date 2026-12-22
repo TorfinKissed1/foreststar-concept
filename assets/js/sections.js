@@ -5,6 +5,7 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const canObserve = 'IntersectionObserver' in window;
   const SWITCH_MS = 200;
+  const FOUND_MS = 2600;
   const DRAG_START = 5;
   const ANSWER_MS = 420;
 
@@ -156,6 +157,16 @@
     ribbon.track.scrollTo({ left: index * unit, behavior: scrollMode() });
   }
 
+  function showDecor(ribbon, slug) {
+    const card = ribbon.cards.find(function (item) { return item.getAttribute('data-decor') === slug; });
+    if (!card) return;
+    setFilter(ribbon, 'all', true);
+    const left = card.offsetLeft - ribbon.track.offsetLeft - trackPad(ribbon.track);
+    ribbon.track.scrollTo({ left: left, behavior: scrollMode() });
+    card.classList.add('decor--found');
+    window.setTimeout(function () { card.classList.remove('decor--found'); }, FOUND_MS);
+  }
+
   // Перетаскивание мышью; палец листает ленту сам, поэтому касания не трогаем.
   function initDrag(track) {
     let startX = 0;
@@ -200,6 +211,7 @@
     document.querySelectorAll('[data-filter-link]').forEach(function (link) {
       link.addEventListener('click', function () { setFilter(ribbon, link.getAttribute('data-filter-link'), true); });
     });
+    document.addEventListener('decor:show', function (event) { showDecor(ribbon, event.detail); });
     initDrag(ribbon.track);
     sync();
   }
