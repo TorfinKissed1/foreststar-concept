@@ -349,6 +349,20 @@
     });
   }
 
+  /* Заставка скрыта стилями, пока открыт адрес #top. Уйди с него ссылкой, и её анимация началась бы заново. */
+  function initPreloader() {
+    const curtain = document.querySelector('.preloader');
+    if (window.location.hash === '#top') {
+      curtain.remove();
+      return;
+    }
+    curtain.addEventListener('animationend', function (event) {
+      if (event.target === curtain) curtain.remove();
+    });
+    window.addEventListener('hashchange', function () { curtain.remove(); }, { once: true });
+  }
+
+  initPreloader();
   initHeader();
   initHeroLogo();
   initNavSpy();
