@@ -228,16 +228,6 @@ address {
   white-space: nowrap;
 }
 
-/* Текст только для программ чтения с экрана. */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 .button {
   display: inline-flex;
   align-items: center;

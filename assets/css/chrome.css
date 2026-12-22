@@ -1,4 +1,4 @@
-/* Шапка, нижняя панель телефона и подвал. Лист меню и поиск лежат в overlays.css. */
+/* Шапка, нижняя панель телефона и подвал. Лист меню лежит в overlays.css. */
 
 .header {
   position: fixed;
@@ -113,8 +113,7 @@
     position: absolute;
   }
 
-  .header__nav,
-  .header__search {
+  .header__nav {
     display: none;
   }
 
@@ -161,6 +160,13 @@
   min-width: 0;
   color: var(--color-paper-muted);
   transition: color var(--transition);
+}
+
+/* На телефоне «Преимущества» шире пятой части панели: место делится по длине подписей. */
+@media (max-width: 480px) {
+  .dock__button {
+    flex: 1 1 auto;
+  }
 }
 
 .dock__button--active {

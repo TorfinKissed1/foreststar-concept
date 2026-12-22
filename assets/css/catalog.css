@@ -202,24 +202,6 @@
   display: none;
 }
 
-/* Рамка найденного поиском декора: появляется и гаснет только прозрачностью. */
-.decor::after {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  border: 2px solid var(--color-leaf);
-  aspect-ratio: 4 / 5;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.4s ease;
-  content: "";
-}
-
-.decor--found::after {
-  opacity: 1;
-}
-
 .decor__image {
   width: 100%;
   margin-bottom: 10px;

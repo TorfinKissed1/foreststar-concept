@@ -1,29 +1,14 @@
-/* Шапка, нижняя панель телефона, лист меню, поиск по разделам и декорам, просмотр ролика. */
+/* Шапка, нижняя панель телефона, лист меню, просмотр ролика. */
 (function () {
   'use strict';
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
 
-  // Раздел поиска: что показать, куда вести и по каким словам находить.
-  const SECTIONS = [
-    { title: 'Преимущества', meta: 'Геометрия, экологичность, покрытие', hash: '#advantages', words: 'стабильность формальдегид износостойкое' },
-    { title: 'О компании', meta: 'История, цифры, миссия', hash: '#company', words: '1995 дух природы производство' },
-    { title: 'Паркет', meta: 'Строение доски', hash: '#parquet', words: 'слои лак bona клей dynea фанера толщина' },
-    { title: 'Селекции', meta: 'Экстра, Прайм, Прованс', hash: '#selections', words: 'сучки заболонь' },
-    { title: 'Каталог', meta: 'Породы, форматы, декоры', hash: '#catalog', words: 'дуб ясень орех палуба ёлка версаль' },
-    { title: 'Объекты', meta: 'Торонто, Ванкувер', hash: '#objects', words: 'one york cascade city' },
-    { title: 'Где купить', meta: '25 салонов в пяти городах', hash: '#where', words: 'салоны партнёры карта москва санкт-петербург екатеринбург ростов сочи' },
-    { title: 'Сертификаты', meta: 'FSC, FloorScore', hash: '#certificates', words: 'environmental choice' },
-    { title: 'Укладка и уход', meta: 'Ремонт, уборка, микроклимат', hash: '#care', words: 'влажность' },
-    { title: 'Вопросы и ответы', meta: 'Тёплый пол, вода, кухня', hash: '#faq', words: 'хранение замена доски' },
-    { title: 'Офис и реквизиты', meta: 'Москва, ул. Одесская, 2', hash: '#footer', words: 'контакты адрес telegram форестар рус' }
-  ];
   const NAV_BY_TITLE = {
     'hero-title': '#top', 'advantages-title': '#advantages', 'company-title': '#company', 'spirit-title': '#company',
     'catalog-title': '#catalog', 'where-title': '#where', 'certificates-title': '#info', 'care-title': '#info', 'faq-title': '#info'
   };
-  const START_DECORS = 8;
   const SWIPE_CLOSE = 72;
 
   function lockScroll(locked) {
@@ -194,131 +179,6 @@
     });
   }
 
-  function normalize(text) {
-    return text.toLowerCase().replace(/ё/g, 'е').trim();
-  }
-
-  function collectDecors() {
-    return Array.from(document.querySelectorAll('[data-decor]')).map(function (card) {
-      return {
-        title: card.querySelector('.decor__name').textContent,
-        meta: card.querySelector('.decor__meta').textContent,
-        hash: '#decors',
-        decor: card.getAttribute('data-decor'),
-        words: ''
-      };
-    });
-  }
-
-  function matches(entry, words) {
-    const haystack = normalize(entry.title + ' ' + entry.meta + ' ' + entry.words);
-    return words.every(function (word) {
-      return haystack.indexOf(word) !== -1;
-    });
-  }
-
-  function resultItem(entry) {
-    const link = document.createElement('a');
-    link.className = 'search__item';
-    link.href = entry.hash;
-    if (entry.decor) link.setAttribute('data-decor-link', entry.decor);
-    const name = document.createElement('span');
-    name.className = 'search__name';
-    name.textContent = entry.title;
-    const meta = document.createElement('span');
-    meta.className = 'search__meta';
-    meta.textContent = entry.meta;
-    link.append(name, meta);
-    return link;
-  }
-
-  function resultGroup(title, entries) {
-    const group = document.createElement('div');
-    group.className = 'search__group';
-    const heading = document.createElement('p');
-    heading.className = 'search__heading';
-    heading.textContent = title;
-    group.append(heading);
-    entries.forEach(function (entry) {
-      group.append(resultItem(entry));
-    });
-    return group;
-  }
-
-  function renderResults(box, status, query, decors) {
-    const words = normalize(query).split(/\s+/).filter(Boolean);
-    const sections = SECTIONS.filter(function (entry) { return matches(entry, words); });
-    const found = decors.filter(function (entry) { return matches(entry, words); });
-    const shown = words.length ? found : found.slice(0, START_DECORS);
-    box.textContent = '';
-    status.textContent = words.length ? 'Найдено: ' + (sections.length + shown.length) : '';
-    if (sections.length) box.append(resultGroup('Разделы', sections));
-    if (shown.length) box.append(resultGroup('Декоры', shown));
-    if (sections.length || shown.length) return;
-    const empty = document.createElement('p');
-    empty.className = 'search__empty';
-    empty.textContent = 'Ничего не нашлось';
-    box.append(empty);
-  }
-
-  function moveFocus(box, input, step) {
-    const items = Array.from(box.querySelectorAll('.search__item'));
-    const next = items.indexOf(document.activeElement) + step;
-    if (next < 0) {
-      input.focus();
-      return;
-    }
-    if (items[next]) items[next].focus();
-  }
-
-  // Escape закрывает поиск с первого нажатия: иначе поле типа search сперва очищает запрос, а окно остаётся.
-  function handleSearchKey(event, input, box, close) {
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      close();
-      return;
-    }
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      event.preventDefault();
-      moveFocus(box, input, event.key === 'ArrowDown' ? 1 : -1);
-      return;
-    }
-    if (event.key === 'Enter' && event.target === input && input.value.trim()) {
-      const first = box.querySelector('.search__item');
-      if (first) first.click();
-    }
-  }
-
-  function initSearch() {
-    const dialog = document.querySelector('[data-search]');
-    if (!dialog || typeof dialog.showModal !== 'function') return;
-    const input = dialog.querySelector('[data-search-input]');
-    const box = dialog.querySelector('[data-search-results]');
-    const status = dialog.querySelector('[data-search-status]');
-    const decors = collectDecors();
-    const close = function () { closeDialog(dialog, 'search--closing'); };
-    bindDialog(dialog, 'search--closing');
-    document.querySelectorAll('[data-search-open]').forEach(function (button) {
-      button.hidden = false;
-      button.addEventListener('click', function () {
-        input.value = '';
-        renderResults(box, status, '', decors);
-        openDialog(dialog);
-        input.focus();
-      });
-    });
-    dialog.querySelector('[data-search-close]').addEventListener('click', close);
-    input.addEventListener('input', function () { renderResults(box, status, input.value, decors); });
-    dialog.addEventListener('keydown', function (event) { handleSearchKey(event, input, box, close); });
-    box.addEventListener('click', function (event) {
-      const link = event.target.closest('.search__item');
-      if (!link) return;
-      const decor = link.getAttribute('data-decor-link');
-      closeAndGo(dialog, 'search--closing', link.getAttribute('href'));
-      if (decor) document.dispatchEvent(new CustomEvent('decor:show', { detail: decor }));
-    });
-  }
-
   // Ролик со страницы открывается крупно, с перемоткой и с того же места, на котором его нажали.
   function initViewer() {
     const dialog = document.querySelector('[data-viewer]');
@@ -352,6 +212,5 @@
   initHeroLogo();
   initNavSpy();
   initMenu();
-  initSearch();
   initViewer();
 })();
