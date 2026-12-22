@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="assets/css/fonts.css?v=1e358edf">
   <link rel="stylesheet" href="assets/css/main.css?v=890e764b">
   <link rel="stylesheet" href="assets/css/preloader.css?v=5e660204">
-  <link rel="stylesheet" href="assets/css/chrome.css?v=5512b152">
+  <link rel="stylesheet" href="assets/css/chrome.css?v=185b2c4e">
   <link rel="stylesheet" href="assets/css/overlays.css?v=8f3bff7f">
   <link rel="stylesheet" href="assets/css/hero-floor.css?v=747ed927">
   <link rel="stylesheet" href="assets/css/bookmarks.css?v=545cc749">
@@ -685,7 +685,12 @@
       </div>
     </div>
     <div class="container">
-      <iframe class="footer__map" src="https://yandex.ru/map-widget/v1/?z=12&amp;ol=biz&amp;oid=7005119209" title="Офис на Яндекс Картах" loading="lazy"></iframe>
+      <div class="office-map footer__map">
+        <img class="office-map__image" src="assets/img/office-map.webp" width="1600" height="400" alt="Карта: офис на Одесской улице, рядом метро «Нахимовский проспект»" loading="lazy" decoding="async">
+        <svg class="office-map__pin" aria-hidden="true"><use href="#icon-pin"/></svg>
+        <a class="button button--light office-map__link" href="https://yandex.ru/maps/org/7005119209/">Открыть в&nbsp;Яндекс Картах</a>
+        <a class="office-map__source" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
+      </div>
     </div>
     <div class="container footer__bottom">
       <ul class="footer__marks" aria-label="Сертификаты">
