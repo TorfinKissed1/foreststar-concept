@@ -67,12 +67,11 @@
   min-width: 0;
 }
 
-/* Ролик вертикальный и виден целиком: его высота это окно без шапки и отступов секции. */
+/* Ролик примерно того же размера, что в «Преимуществах». */
 .company__media {
-  flex: none;
+  flex: 0 0 max(24%, 300px);
   align-self: flex-start;
-  height: clamp(420px, calc(100vh - var(--header-h) - 2 * var(--section-pad)), 760px);
-  aspect-ratio: 9 / 16;
+  height: clamp(420px, 72vh, 700px);
 }
 
 .company__lead {
@@ -83,6 +82,11 @@
 .advantages__video {
   position: absolute;
   inset: 0;
+}
+
+/* Лишняя высота обрезается сверху: внизу кадра пол. */
+.company__video {
+  object-position: center bottom;
 }
 
 .stats {
@@ -143,6 +147,12 @@
     font-size: clamp(26px, 3vw, 32px);
   }
 
+  .company__media {
+    flex-basis: 32%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+  }
+
   .advantages__media {
     position: sticky;
     top: 24px;
@@ -200,9 +210,9 @@
   }
 
   .company__media {
+    flex: none;
     width: 100%;
-    height: auto;
     aspect-ratio: 4 / 5;
-    max-height: 76vh;
+    max-height: 60vh;
   }
 }
