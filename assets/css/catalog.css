@@ -80,7 +80,7 @@
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
-  gap: clamp(16px, 1.8vw, 26px);
+  gap: var(--stack-gap);
   min-width: 0;
 }
 
@@ -115,6 +115,12 @@
 .format__text {
   flex: 0 1 25em;
   color: var(--text-muted);
+}
+
+@media (min-width: 1025px) {
+  .format {
+    padding-block: min(var(--row-pad), 22px);
+  }
 }
 
 @media (hover: hover) {
@@ -232,7 +238,7 @@
   display: flex;
   flex: 0 1 300px;
   flex-direction: column;
-  gap: clamp(16px, 1.8vw, 26px);
+  gap: var(--stack-gap);
   min-width: 0;
 }
 
@@ -269,6 +275,10 @@
 
 /* Четыре карточки в ряд узкие: «Оригинальный» входит только с кеглем от ширины окна. */
 @media (min-width: 1024px) {
+  .object__media {
+    max-height: 38vh;
+  }
+
   .object__title {
     font-size: min(1.5vw, 24px);
   }

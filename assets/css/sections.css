@@ -10,7 +10,7 @@
   display: flex;
   flex: 0 1 40%;
   flex-direction: column;
-  gap: clamp(18px, 2vw, 28px);
+  gap: var(--stack-gap);
   min-width: 0;
 }
 
@@ -34,7 +34,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 8px clamp(16px, 2vw, 32px);
-  padding: clamp(18px, 2vw, 30px) 0;
+  padding: var(--row-pad) 0;
   border-bottom: 1px solid var(--line);
 }
 
@@ -61,7 +61,7 @@
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
-  gap: clamp(18px, 2vw, 28px);
+  gap: var(--stack-gap);
   min-width: 0;
 }
 
@@ -69,10 +69,15 @@
   margin-top: clamp(8px, 1.4vw, 20px);
 }
 
-/* Ролик тянется по высоте текста: под ним не остаётся пустого угла. */
+/* Ролик тянется по высоте текста и сам её не задаёт: квадратный кадр растягивал бы секцию выше окна. */
 .company__media {
   flex: 0 1 38%;
   min-width: 0;
+}
+
+.company__video {
+  position: absolute;
+  inset: 0;
 }
 
 .company__geo {
@@ -118,7 +123,7 @@
   flex-direction: column;
   gap: 10px;
   min-width: 0;
-  padding: clamp(18px, 2vw, 30px) clamp(12px, 1.6vw, 28px) 0 0;
+  padding: var(--row-pad) clamp(12px, 1.6vw, 28px) 0 0;
 }
 
 .stats__value {
@@ -255,6 +260,55 @@
   color: var(--color-leaf);
   font: 500 20px / 1.3 var(--font-text);
   content: counter(mission, decimal-leading-zero);
+}
+
+/* На компьютере всё, что держит высоту секции, сжимается и по высоте окна. */
+@media (min-width: 1025px) {
+  /* Высоту ряда задаёт список преимуществ, фото только заполняет место рядом с ним. */
+  .advantages__photo {
+    flex-basis: 0;
+    height: 0;
+    aspect-ratio: auto;
+  }
+
+  .advantage__index {
+    font-size: clamp(22px, min(2vw, 3.4vh), 34px);
+  }
+
+  .timeline__item {
+    padding-block: min(var(--row-pad), 20px);
+  }
+
+  .stats {
+    margin-top: clamp(20px, min(5vw, 3.6vh), 80px);
+  }
+
+  .stats__value {
+    font-size: clamp(30px, min(3.6vw, 5.4vh), 60px);
+  }
+
+  .company__geo {
+    margin-top: clamp(12px, min(3vw, 2.4vh), 40px);
+  }
+
+  .spirit__inner {
+    padding-block: clamp(100px, min(14vw, 18vh), 220px) clamp(84px, min(10vw, 14vh), 168px);
+  }
+
+  .mission__item {
+    padding-block: min(var(--row-pad), 14px);
+  }
+}
+
+/* На невысоком окне ноутбука ролик уже, а текст шире: история умещается по строке на период. */
+@media (min-width: 1025px) and (max-height: 880px) {
+  .company__media {
+    flex-basis: 29%;
+  }
+
+  .company__lead {
+    max-width: none;
+  }
 }
 
 @media (max-width: 1024px) {

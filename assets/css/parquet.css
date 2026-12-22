@@ -15,7 +15,7 @@
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
-  gap: clamp(16px, 1.8vw, 26px);
+  gap: var(--stack-gap);
   min-width: 0;
 }
 
@@ -176,6 +176,29 @@
   line-height: 1.45;
 }
 
+/* На невысоком окне ноутбука пояснение стоит справа от названия слоя: так срез, пять слоёв и размеры видны разом. */
+@media (min-width: 1025px) and (max-height: 880px) {
+  .board__figure {
+    flex-grow: 0.75;
+  }
+
+  .layer__body {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 16px;
+  }
+
+  .layer__name {
+    flex: 0 0 10.5em;
+  }
+
+  .layer__num {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+  }
+}
+
 @media (hover: hover) {
   .layer:hover {
     color: var(--color-sage);
@@ -207,6 +230,16 @@
 
 .specs__value {
   font: 500 clamp(18px, 1.5vw, 23px) / 1.2 var(--font-text);
+}
+
+@media (min-width: 1025px) {
+  .specs {
+    margin-top: clamp(16px, min(5vw, 3.6vh), 80px);
+  }
+
+  .specs__item {
+    padding-top: min(var(--row-pad), 26px);
+  }
 }
 
 .selections__grid {

@@ -45,6 +45,9 @@
   --photo-h: max(240px, 40vh);
   --head-gap: clamp(24px, min(3.4vw, 4vh), 56px);
   --gap: clamp(16px, 1.8vw, 28px);
+  /* Воздух внутри секции: строка списка и промежуток между заголовком, текстом и списком. */
+  --row-pad: clamp(18px, 2vw, 30px);
+  --stack-gap: clamp(16px, 2vw, 28px);
   --header-h: 72px;
   --dock-h: 0px;
   --scroll-pad: var(--header-h);
@@ -58,6 +61,21 @@
     --dock-h: 60px;
     --photo-h: max(200px, 32vh);
     --scroll-pad: 0px;
+  }
+}
+
+/* На компьютере секция видна в окне целиком: кегли и отступы сжимаются и по высоте, на ноутбуке она около 640. */
+@media (min-width: 1024px) {
+  :root {
+    --fs-h2: clamp(32px, min(4.2vw, 6.2vh), 64px);
+    --fs-h3: clamp(17px, min(1.62vw, 2.7vh), 26px);
+    --fs-lead: clamp(16px, min(1.35vw, 2.3vh), 21px);
+    --fs-body: clamp(15px, min(1.1vw, 2vh), 17px);
+    --section-pad: clamp(26px, min(8.4vw, 5.6vh), 136px);
+    --photo-h: max(150px, 36vh);
+    --head-gap: clamp(16px, min(3.4vw, 3.4vh), 56px);
+    --row-pad: clamp(8px, min(2vw, 1.6vh), 30px);
+    --stack-gap: clamp(12px, min(2vw, 2vh), 28px);
   }
 }
 
