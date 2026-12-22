@@ -281,6 +281,16 @@
   }
 }
 
+/* Фон виден, пока карта грузится или нет сети. */
+.footer__map {
+  display: block;
+  width: 100%;
+  height: 400px;
+  margin-top: clamp(36px, 4vw, 64px);
+  border: 0;
+  background: var(--color-paper-fill);
+}
+
 .footer__bottom {
   display: flex;
   flex-wrap: wrap;

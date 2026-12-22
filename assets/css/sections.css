@@ -51,58 +51,38 @@
   color: var(--text-muted);
 }
 
-.company__text {
+/* Текст стоит у верха ролика, цифры у низа. */
+.company__body {
   display: flex;
   flex: 1 1 0;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.company__text {
+  display: flex;
   flex-direction: column;
   gap: var(--stack-gap);
   min-width: 0;
 }
 
-.company__timeline {
-  margin-top: clamp(8px, 1.4vw, 20px);
+/* Ролик вертикальный и виден целиком: его высота это окно без шапки и отступов секции. */
+.company__media {
+  flex: none;
+  align-self: flex-start;
+  height: clamp(420px, calc(100vh - var(--header-h) - 2 * var(--section-pad)), 760px);
+  aspect-ratio: 9 / 16;
 }
 
-/* Ролик тянется по высоте текста и сам её не задаёт: иначе кадр растягивал бы секцию выше окна. */
-.company__media {
-  flex: 0 1 38%;
-  min-width: 0;
+.company__lead {
+  max-width: 46em;
 }
 
 .company__video,
 .advantages__video {
   position: absolute;
   inset: 0;
-}
-
-.company__geo {
-  max-width: 46em;
-  margin-top: clamp(24px, 3vw, 40px);
-  color: var(--text-muted);
-}
-
-.timeline {
-  border-top: 1px solid var(--line);
-}
-
-.timeline__item {
-  display: flex;
-  align-items: baseline;
-  gap: clamp(16px, 2.4vw, 40px);
-  padding: clamp(14px, 1.4vw, 20px) 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.timeline__years {
-  flex: 0 0 6.2em;
-  color: var(--accent);
-  font: 500 clamp(16px, 1.3vw, 20px) / 1.1 var(--font-text);
-  white-space: nowrap;
-}
-
-.timeline__text {
-  flex: 1 1 0;
-  min-width: 0;
 }
 
 .stats {
@@ -267,20 +247,12 @@
     flex-grow: 1.75;
   }
 
-  .timeline__item {
-    padding-block: min(var(--row-pad), 20px);
-  }
-
   .stats {
     margin-top: clamp(20px, min(5vw, 3.6vh), 80px);
   }
 
   .stats__value {
     font-size: clamp(30px, min(3.6vw, 5.4vh), 60px);
-  }
-
-  .company__geo {
-    margin-top: clamp(12px, min(3vw, 2.4vh), 40px);
   }
 
   .spirit__inner {
@@ -292,19 +264,16 @@
   }
 }
 
-/* На невысоком окне ноутбука ролик уже, а текст шире: история умещается по строке на период. */
-@media (min-width: 1025px) and (max-height: 880px) {
-  .company__media {
-    flex-basis: 29%;
-  }
-
-  .company__lead {
-    max-width: none;
-  }
-}
-
 /* На планшете список длиннее ролика: кадр остаётся целым и едет вдоль списка вместе с прокруткой. */
 @media (max-width: 1024px) {
+  .stats__item {
+    flex-basis: 28%;
+  }
+
+  .stats__value {
+    font-size: clamp(26px, 3vw, 32px);
+  }
+
   .advantages__media {
     position: sticky;
     top: 24px;
@@ -316,6 +285,10 @@
 
 /* На телефоне порядок другой: заголовок, ролик, список. Обёртка растворяется, чтобы ролик встал между ними. */
 @media (max-width: 600px) {
+  .stats__item {
+    flex-basis: 40%;
+  }
+
   .advantages__inner {
     flex-direction: column;
     gap: 20px;
@@ -357,27 +330,11 @@
     flex-direction: column;
   }
 
-  .company__text,
   .company__media {
-    flex: none;
     width: 100%;
-  }
-
-  .company__media {
-    aspect-ratio: 16 / 10;
-  }
-
-  .timeline__item {
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .timeline__years {
-    flex: none;
-  }
-
-  .stats__item {
-    flex-basis: 40%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    max-height: 76vh;
   }
 
   .spirit {
