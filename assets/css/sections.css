@@ -24,7 +24,9 @@
   max-width: none;
 }
 
+/* Список отделён от вступления сильнее, чем вступление от заголовка; на низком окне запас меньше. */
 .advantages__list {
+  margin-top: clamp(6px, calc(4vh - 19px), 24px);
   border-top: 1px solid var(--line);
 }
 
@@ -353,6 +355,7 @@
 
   .advantages__list {
     order: 4;
+    margin-top: 0;
   }
 }
 
