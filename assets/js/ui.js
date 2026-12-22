@@ -19,9 +19,11 @@
     { title: 'Вопросы и ответы', meta: 'Тёплый пол, вода, кухня', hash: '#faq', words: 'хранение замена доски' },
     { title: 'Офис и реквизиты', meta: 'Москва, ул. Одесская, 2', hash: '#footer', words: 'контакты адрес telegram форестар рус' }
   ];
+  // У каждой секции есть пункт меню: при прокрутке подсветка идёт слева направо и не гаснет.
   const NAV_BY_TITLE = {
     'hero-title': '#top', 'advantages-title': '#advantages', 'company-title': '#company', 'spirit-title': '#company',
-    'catalog-title': '#catalog', 'where-title': '#where', 'certificates-title': '#info', 'care-title': '#info', 'faq-title': '#info'
+    'board-title': '#catalog', 'selections-title': '#catalog', 'catalog-title': '#catalog', 'objects-title': '#catalog',
+    'where-title': '#where', 'certificates-title': '#info', 'care-title': '#info', 'faq-title': '#info'
   };
   const START_DECORS = 8;
   const SWIPE_CLOSE = 72;
