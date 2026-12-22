@@ -8,7 +8,7 @@
 
 /* Ролик вертикальный, дерево сверху и пол снизу: ширина колонки подобрана так, чтобы кадр почти не обрезался. */
 .advantages__media {
-  flex: 0 0 22%;
+  flex: 0 0 24%;
   min-width: 0;
 }
 
@@ -34,16 +34,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 8px clamp(16px, 2vw, 32px);
+  gap: 8px clamp(20px, 3vw, 48px);
   padding: var(--row-pad) 0;
   border-bottom: 1px solid var(--line);
-}
-
-.advantage__index {
-  flex: none;
-  width: 2em;
-  color: var(--accent);
-  font: 500 clamp(24px, 2vw, 34px) / 1 var(--font-text);
 }
 
 .advantage__title {
@@ -267,15 +260,11 @@
 /* На компьютере всё, что держит высоту секции, сжимается и по высоте окна. */
 @media (min-width: 1025px) {
   .advantages__inner {
-    gap: clamp(32px, 4vw, 80px);
+    gap: clamp(32px, 4vw, 60px);
   }
 
   .advantage__text {
-    flex-grow: 2.2;
-  }
-
-  .advantage__index {
-    font-size: clamp(22px, min(2vw, 3.4vh), 34px);
+    flex-grow: 1.75;
   }
 
   .timeline__item {
