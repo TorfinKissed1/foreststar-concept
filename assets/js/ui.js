@@ -22,7 +22,7 @@
   ];
   // У каждой секции есть пункт меню: при прокрутке подсветка идёт слева направо и не гаснет.
   const NAV_BY_TITLE = {
-    'hero-title': '#top', 'advantages-title': '#advantages', 'company-title': '#company', 'spirit-title': '#company',
+    'hero-title': '#top', 'advantages-title': '#advantages', 'company-title': '#company',
     'board-title': '#catalog', 'selections-title': '#catalog', 'catalog-title': '#catalog', 'objects-title': '#catalog',
     'reviews-title': '#catalog', 'where-title': '#where', 'certificates-title': '#info', 'care-title': '#info', 'faq-title': '#info'
   };
