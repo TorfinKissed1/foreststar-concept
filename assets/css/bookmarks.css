@@ -82,3 +82,9 @@
     width: 30px;
   }
 }
+
+@media (max-width: 340px) {
+  .bookmarks__link {
+    width: 24px;
+  }
+}

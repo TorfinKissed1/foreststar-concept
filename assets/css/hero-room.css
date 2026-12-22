@@ -374,10 +374,30 @@
   }
 }
 
-/* У телефона свой кадр, 4:5. */
+/* У телефона свой кадр, 4:5. Заголовок в две строки, под сценой сразу этикетка: видно и пол, и что выбрано.
+   Ниже 98vw (на широких 400px) кадр не сжимается, иначе сверху срезает кресло и окно. */
 @media (max-width: 768px) {
+  .room__title {
+    max-width: none;
+    padding-top: 14px;
+    font-size: clamp(1.25rem, 6.2vw, 3rem);
+    line-height: 1.1;
+  }
+
   .room__scene {
-    height: clamp(340px, calc(100svh - 392px), 125vw);
+    height: clamp(min(98vw, 400px), calc(100svh - 326px), 125vw);
+    margin-top: 12px;
+  }
+
+  /* Породу называет этикетка; без скрипта её нет, и подписи остаются. */
+  .tray__groups--live {
+    gap: 14px;
+    margin-top: -100px;
+    padding-top: 32px;
+  }
+
+  .tray__groups--live .tray__link {
+    display: none;
   }
 
   .room__photo {

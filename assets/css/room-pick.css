@@ -127,3 +127,46 @@
     font-size: var(--fs-small);
   }
 }
+
+/* На телефоне название и ссылка в одной строке, варианты листаются: этикетка целиком видна под сценой. */
+@media (max-width: 768px) {
+  .pick__body {
+    position: relative;
+    padding: 12px 0 14px 16px;
+  }
+
+  .pick__top {
+    position: absolute;
+    top: 4px;
+    right: var(--gutter);
+  }
+
+  .pick__place {
+    display: none;
+  }
+
+  .pick__name {
+    font-size: 1.3125rem;
+  }
+
+  .pick__variants {
+    flex-wrap: nowrap;
+    padding-right: var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .pick__variants::-webkit-scrollbar {
+    display: none;
+  }
+
+  .variant {
+    flex: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .pick__name {
+    font-size: 1.125rem;
+  }
+}
