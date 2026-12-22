@@ -1,0 +1,81 @@
+/* Плашки пород: под текстом лежит доска. Под указателем она чуть приподнята, после нажатия поднимается вдвое. */
+
+.quick__link {
+  --rise: 0px;
+  --board-seen: 0;
+  --board-text: var(--color-forest);
+  --note-text: var(--color-paper-muted);
+  position: relative;
+  isolation: isolate;
+}
+
+.quick__link--dark {
+  --board-text: var(--color-paper);
+}
+
+.quick__link--lifted {
+  --rise: var(--quick-h);
+  --board-seen: 1;
+  --note-text: var(--board-text);
+  color: var(--board-text);
+}
+
+.quick__board {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 200%;
+  background: center / cover no-repeat;
+  opacity: var(--board-seen);
+  transform: translateY(calc(50% - var(--rise)));
+  transition: transform 0.45s ease-out, opacity 0.25s ease;
+}
+
+/* Крайние доски доходят до края экрана: у полосы есть боковой отступ. */
+.quick__board--oak {
+  left: calc(-1 * var(--gutter));
+  background-image: url(../img/quick/dub.webp);
+}
+
+.quick__board--ash {
+  background-image: url(../img/quick/yasen.webp);
+}
+
+.quick__board--walnut {
+  right: calc(-1 * var(--gutter));
+  background-image: url(../img/quick/oreh.webp);
+}
+
+.quick__name,
+.quick__note {
+  transform: translateY(calc(var(--rise) * -0.5));
+  transition: transform 0.45s ease-out, color var(--transition);
+}
+
+.quick__note {
+  color: var(--note-text);
+}
+
+@media (hover: hover) {
+  .quick__link:hover {
+    --board-seen: 1;
+    --note-text: var(--board-text);
+    color: var(--board-text);
+  }
+
+  .quick__link:hover:not(.quick__link--lifted) {
+    --rise: 12px;
+  }
+}
+
+@media (max-width: 340px) {
+  .quick__link {
+    padding: 0 8px;
+  }
+
+  .quick__brand {
+    font-size: 11px;
+  }
+}

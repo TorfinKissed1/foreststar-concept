@@ -13,7 +13,8 @@
   <link rel="stylesheet" href="assets/css/preloader.css?v=5e660204">
   <link rel="stylesheet" href="assets/css/chrome.css?v=185b2c4e">
   <link rel="stylesheet" href="assets/css/overlays.css?v=8f3bff7f">
-  <link rel="stylesheet" href="assets/css/hero.css?v=99d5303a">
+  <link rel="stylesheet" href="assets/css/hero.css?v=268ff5d0">
+  <link rel="stylesheet" href="assets/css/quick-board.css?v=ae74a976">
   <link rel="stylesheet" href="assets/css/bookmarks.css?v=545cc749">
   <link rel="stylesheet" href="assets/css/sections.css?v=10758b7c">
   <link rel="stylesheet" href="assets/css/parquet.css?v=ecb6c014">
@@ -169,10 +170,10 @@
           <a class="button button--line-light hero__button" href="#where">Где купить</a>
         </div>
       </div>
-      <nav class="quick hero__quick" aria-label="Породы">
-        <a class="quick__link" href="#decors" data-filter-link="oak"><span class="quick__name">Дуб <span class="quick__brand">FOREST&nbsp;STAR</span></span><span class="quick__note">30&nbsp;позиций</span></a>
-        <a class="quick__link" href="#decors" data-filter-link="ash"><span class="quick__name">Ясень <span class="quick__brand">FOREST&nbsp;STAR</span></span><span class="quick__note">5&nbsp;позиций</span></a>
-        <a class="quick__link" href="#decors" data-filter-link="walnut"><span class="quick__name">Орех <span class="quick__brand">FOREST&nbsp;STAR</span></span><span class="quick__note">4&nbsp;позиции</span></a>
+      <nav class="quick hero__quick" aria-label="Породы" data-quick>
+        <a class="quick__link" href="#decors" data-filter-link="oak"><span class="quick__board quick__board--oak"></span><span class="quick__name">Дуб <span class="quick__brand">FOREST&nbsp;STAR</span></span><span class="quick__note">30&nbsp;позиций</span></a>
+        <a class="quick__link" href="#decors" data-filter-link="ash"><span class="quick__board quick__board--ash"></span><span class="quick__name">Ясень <span class="quick__brand">FOREST&nbsp;STAR</span></span><span class="quick__note">5&nbsp;позиций</span></a>
+        <a class="quick__link quick__link--dark" href="#decors" data-filter-link="walnut"><span class="quick__board quick__board--walnut"></span><span class="quick__name">Орех <span class="quick__brand">FOREST&nbsp;STAR</span></span><span class="quick__note">4&nbsp;позиции</span></a>
       </nav>
     </section>
 
@@ -763,6 +764,7 @@
   </dialog>
 
   <script src="assets/js/ui.js?v=b017967e"></script>
+  <script src="assets/js/quick.js?v=a9b4dcdb"></script>
   <script src="assets/js/sections.js?v=b57f50a4"></script>
   <script src="assets/js/where.js?v=d41bd4da"></script>
   <script src="assets/js/map.js?v=210a8bc6"></script>
