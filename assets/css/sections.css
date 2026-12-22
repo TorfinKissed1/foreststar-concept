@@ -6,26 +6,25 @@
   gap: clamp(32px, 6vw, 112px);
 }
 
-.advantages__intro {
+/* Ролик вертикальный, дерево сверху и пол снизу: ширина колонки подобрана так, чтобы кадр почти не обрезался. */
+.advantages__media {
+  flex: 0 0 22%;
+  min-width: 0;
+}
+
+.advantages__body {
   display: flex;
-  flex: 0 1 40%;
+  flex: 1 1 0;
   flex-direction: column;
   gap: var(--stack-gap);
   min-width: 0;
 }
 
-/* Фото тянется до низа списка преимуществ, но не становится ниже своих 3:2. */
-.advantages__photo {
-  flex: 1 1 auto;
-  width: 100%;
-  margin-top: clamp(8px, 1.5vw, 24px);
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
+.advantages__lead {
+  max-width: none;
 }
 
 .advantages__list {
-  flex: 1 1 0;
-  min-width: 0;
   border-top: 1px solid var(--line);
 }
 
@@ -69,13 +68,14 @@
   margin-top: clamp(8px, 1.4vw, 20px);
 }
 
-/* Ролик тянется по высоте текста и сам её не задаёт: квадратный кадр растягивал бы секцию выше окна. */
+/* Ролик тянется по высоте текста и сам её не задаёт: иначе кадр растягивал бы секцию выше окна. */
 .company__media {
   flex: 0 1 38%;
   min-width: 0;
 }
 
-.company__video {
+.company__video,
+.advantages__video {
   position: absolute;
   inset: 0;
 }
@@ -264,20 +264,12 @@
 
 /* На компьютере всё, что держит высоту секции, сжимается и по высоте окна. */
 @media (min-width: 1025px) {
-  /* Списку больше места, чем фото: пять пояснений в узкой колонке не помещаются в окно. */
   .advantages__inner {
     gap: clamp(32px, 4vw, 80px);
   }
 
-  .advantages__intro {
-    flex-basis: 32%;
-  }
-
-  /* Высоту ряда задаёт список преимуществ, фото только заполняет место рядом с ним. */
-  .advantages__photo {
-    flex-basis: 0;
-    height: 0;
-    aspect-ratio: auto;
+  .advantage__text {
+    flex-grow: 2.2;
   }
 
   .advantage__index {
@@ -320,15 +312,47 @@
   }
 }
 
+/* На планшете список длиннее ролика: кадр остаётся целым и едет вдоль списка вместе с прокруткой. */
 @media (max-width: 1024px) {
+  .advantages__media {
+    position: sticky;
+    top: 24px;
+    flex-basis: 32%;
+    align-self: flex-start;
+    aspect-ratio: 9 / 16;
+  }
+}
+
+/* На телефоне порядок другой: заголовок, ролик, список. Обёртка растворяется, чтобы ролик встал между ними. */
+@media (max-width: 600px) {
   .advantages__inner {
     flex-direction: column;
+    gap: 20px;
   }
 
-  .advantages__intro,
-  .advantages__list {
+  .advantages__body {
+    display: contents;
+  }
+
+  .advantages__title {
+    order: 1;
+  }
+
+  .advantages__lead {
+    order: 2;
+  }
+
+  .advantages__media {
+    position: relative;
+    top: auto;
     flex: none;
-    width: 100%;
+    order: 3;
+    align-self: stretch;
+    aspect-ratio: 4 / 5;
+  }
+
+  .advantages__list {
+    order: 4;
   }
 }
 
