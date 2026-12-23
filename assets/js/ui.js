@@ -411,6 +411,49 @@
     });
   }
 
+  // Фото декора раскрывается на всё окно. Любое нажатие складывает его обратно; без скрипта ссылка ведёт на сам файл.
+  function initPhoto() {
+    const dialog = document.querySelector('[data-photo]');
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+    const image = new Image();
+    image.className = 'photo__image';
+    let card = null;
+    // Положение карточки считается перед каждым движением: за время просмотра окно могли повернуть.
+    const aim = function () {
+      const from = card.getBoundingClientRect();
+      const width = dialog.offsetWidth;
+      const x = from.left + from.width / 2 - window.innerWidth / 2;
+      const y = from.top + from.height / 2 - window.innerHeight / 2;
+      dialog.style.setProperty('--from-x', x + 'px');
+      dialog.style.setProperty('--from-y', y + 'px');
+      dialog.style.setProperty('--from-scale', from.width / width);
+    };
+    const close = function () {
+      if (dialog.open) aim();
+      closeDialog(dialog, 'photo--closing');
+    };
+    dialog.prepend(image);
+    bindDialog(dialog, 'photo--closing');
+    dialog.addEventListener('click', close);
+    document.querySelectorAll('[data-photo-open]').forEach(function (link) {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', function (event) {
+        // Открыть файл в новой вкладке по Ctrl и колесу остаётся за браузером.
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        const preview = link.querySelector('img');
+        card = preview;
+        image.alt = preview.alt;
+        image.style.backgroundImage = 'url("' + preview.currentSrc + '")';
+        image.src = link.href;
+        dialog.style.setProperty('--photo-ratio', link.getAttribute('data-photo-ratio'));
+        openDialog(dialog);
+        aim();
+      });
+    });
+    dialog.addEventListener('close', function () { image.removeAttribute('src'); });
+  }
+
   /* Заставка скрыта стилями, пока открыт адрес #top. Уйди с него ссылкой, и её анимация началась бы заново. */
   function initPreloader() {
     const curtain = document.querySelector('.preloader');
@@ -432,4 +475,5 @@
   initMenu();
   initSearch();
   initViewer();
+  initPhoto();
 })();

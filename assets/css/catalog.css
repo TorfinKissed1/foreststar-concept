@@ -193,9 +193,10 @@
 }
 
 .decor {
+  --card: clamp(180px, 16vw, 270px);
   position: relative;
   display: flex;
-  flex: 0 0 clamp(180px, 16vw, 270px);
+  flex: 0 0 var(--card);
   flex-direction: column;
   gap: 6px;
   min-width: 0;
@@ -204,11 +205,16 @@
   user-select: none;
 }
 
+/* Модуль Версаль показан целиком: карточка шире, фото той же высоты, что у соседей. */
+.decor--square {
+  flex-basis: calc(1.25 * var(--card));
+}
+
 .decor--hidden {
   display: none;
 }
 
-/* Рамка найденного поиском декора: появляется и гаснет только прозрачностью. */
+/* Рамка карточки под курсором и найденного поиском декора: появляется и гаснет только прозрачностью. */
 .decor::after {
   position: absolute;
   top: 0;
@@ -222,16 +228,40 @@
   content: "";
 }
 
+.decor--square::after {
+  aspect-ratio: 1;
+}
+
 .decor--found::after {
   opacity: 1;
 }
 
-.decor__image {
-  width: 100%;
+@media (hover: hover) {
+  .decor:hover::after {
+    opacity: 1;
+  }
+}
+
+.decor__zoom {
+  display: block;
   margin-bottom: 10px;
+  cursor: zoom-in;
+}
+
+.ribbon__track--dragging .decor__zoom {
+  cursor: inherit;
+}
+
+.decor__image {
+  display: block;
+  width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   pointer-events: none;
+}
+
+.decor--square .decor__image {
+  aspect-ratio: 1;
 }
 
 .decor__name {
@@ -355,7 +385,7 @@
   }
 
   .decor {
-    flex-basis: min(46vw, 210px);
+    --card: min(46vw, 210px);
   }
 
   /* Объекты листаются вбок: фото Cascade City остаётся в родном размере. */

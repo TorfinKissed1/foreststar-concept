@@ -402,3 +402,77 @@
   right: 12px;
   background: var(--color-forest-veil);
 }
+
+/* Фото декора вырастает из карточки и складывается в неё обратно. Сдвиг и масштаб карточки ставит ui.js. */
+.photo {
+  --photo-ratio: 0.8;
+  --from-x: 0px;
+  --from-y: 0px;
+  --from-scale: 0.5;
+  /* На широком окне доска показана не уже карточки 4:5, на телефоне снимок виден целиком. */
+  --box-ratio: max(var(--photo-ratio), 0.8);
+  width: min(100vw, 100vh * var(--box-ratio));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--color-forest);
+  color: var(--color-paper);
+  cursor: zoom-out;
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .photo {
+    --box-ratio: var(--photo-ratio);
+  }
+}
+
+.photo::backdrop {
+  background: rgba(17, 37, 32, 0.9);
+}
+
+.photo[open] {
+  animation: photo-in 0.32s ease-out;
+}
+
+.photo[open]::backdrop {
+  animation: veil-in 0.32s ease-out;
+}
+
+.photo--closing[open] {
+  animation: photo-out 0.26s ease-in forwards;
+}
+
+.photo--closing[open]::backdrop {
+  animation: veil-out 0.26s ease-in forwards;
+}
+
+@keyframes photo-in {
+  from {
+    transform: translate(var(--from-x), var(--from-y)) scale(var(--from-scale));
+  }
+}
+
+@keyframes photo-out {
+  to {
+    transform: translate(var(--from-x), var(--from-y)) scale(var(--from-scale));
+  }
+}
+
+/* Под крупным фото лежит уже загруженное с карточки: пустого места в окне нет. */
+.photo__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--box-ratio);
+  background: center / cover;
+  object-fit: cover;
+}
+
+.photo__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--color-forest-veil);
+}

@@ -145,16 +145,27 @@
     return parseFloat(window.getComputedStyle(track).paddingLeft) || 0;
   }
 
-  // Стрелка листает на число карточек, видных целиком, и встаёт ровно по краю карточки.
+  // Стрелка листает на карточки, видные целиком, и встаёт ровно по краю карточки. Ширина у карточек разная.
   function stepRibbon(ribbon, direction) {
     const shown = ribbon.cards.filter(function (card) { return !card.classList.contains('decor--hidden'); });
     if (shown.length < 2) return;
-    const unit = shown[1].offsetLeft - shown[0].offsetLeft;
-    const gap = unit - shown[0].offsetWidth;
-    const room = ribbon.track.clientWidth - trackPad(ribbon.track) + gap;
-    const perView = Math.max(1, Math.floor(room / unit));
-    const index = Math.round(ribbon.track.scrollLeft / unit) + direction * perView;
-    ribbon.track.scrollTo({ left: index * unit, behavior: scrollMode() });
+    const room = ribbon.track.clientWidth - trackPad(ribbon.track);
+    const starts = shown.map(function (card) { return card.offsetLeft - shown[0].offsetLeft; });
+    const here = ribbon.track.scrollLeft;
+    const first = Math.max(0, starts.findIndex(function (start) { return start >= here - 2; }));
+    let index;
+    if (direction > 0) {
+      // Первая карточка, которая не поместилась целиком.
+      index = shown.findIndex(function (card, i) { return i > first && starts[i] + card.offsetWidth > here + room; });
+      if (index === -1) index = shown.length - 1;
+    } else {
+      // Самая левая, от которой до нынешней первой всё помещается на экран.
+      index = starts.findIndex(function (start, i) {
+        return i === first - 1 || (i < first && starts[first - 1] + shown[first - 1].offsetWidth - start <= room);
+      });
+      index = Math.max(0, index);
+    }
+    ribbon.track.scrollTo({ left: starts[index], behavior: scrollMode() });
   }
 
   function showDecor(ribbon, slug) {
@@ -172,7 +183,9 @@
     let startX = 0;
     let startLeft = 0;
     let active = false;
+    let moved = false;
     track.addEventListener('pointerdown', function (event) {
+      moved = false;
       if (event.pointerType !== 'mouse' || event.button !== 0) return;
       active = true;
       startX = event.clientX;
@@ -182,6 +195,7 @@
       if (!active) return;
       const shift = event.clientX - startX;
       if (Math.abs(shift) < DRAG_START) return;
+      moved = true;
       track.classList.add('ribbon__track--dragging');
       track.scrollLeft = startLeft - shift;
     });
@@ -191,6 +205,13 @@
     };
     window.addEventListener('pointerup', stop);
     window.addEventListener('pointercancel', stop);
+    // Отпущенная после перетаскивания кнопка мыши не открывает фото под курсором.
+    track.addEventListener('click', function (event) {
+      if (!moved) return;
+      moved = false;
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
   }
 
   // Стрелки и перетаскивание, общие для лент декоров и отзывов.
