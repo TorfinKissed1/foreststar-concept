@@ -420,7 +420,7 @@
 }
 
 /* Телефон и невысокое окно ноутбука: салоны в две колонки, сеть с несколькими адресами во всю ширину. */
-@media (max-width: 880px), (min-width: 1200px) and (max-height: 880px) {
+@media (max-width: 880px), (min-width: 1200px) and (max-height: 1000px) {
   .city-panel__list {
     display: grid;
     grid-auto-flow: dense;
@@ -439,9 +439,15 @@
   }
 }
 
-@media (min-width: 1200px) and (max-height: 880px) {
+/* Колонка шире, чтобы длинный адрес в половину списка вставал в одну строку. */
+@media (min-width: 1200px) and (max-height: 1000px) {
+  .where__head,
+  .where__body {
+    width: min(51%, 720px);
+  }
+
   .where__panels {
-    flex-grow: 1.6;
+    flex-grow: 1.9;
   }
 }
 
