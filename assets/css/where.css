@@ -14,6 +14,8 @@
   overflow: hidden;
   overflow: clip;
   isolation: isolate;
+  /* Каталог выше того же цвета. */
+  border-top: 1px solid var(--color-paper-line);
   background: var(--color-forest);
   color: var(--color-paper);
 }

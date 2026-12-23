@@ -11,9 +11,9 @@
     { title: 'О компании', meta: 'Производство, цифры, миссия', hash: '#company', words: 'форестар рус vidar циндао завод дух природы' },
     { title: 'Технологии FOREST STAR', meta: 'Пиленый слой, браширование, селекции, размеры', hash: '#technology', words: 'паркет доска экстра прайм шлифовка шип-паз замок click толщина длина ширина' },
     { title: 'Каталог', meta: 'Породы, форматы, декоры', hash: '#catalog', words: 'дуб ясень орех палуба ёлка версаль' },
+    { title: 'Где купить', meta: '25 салонов в пяти городах', hash: '#where', words: 'салоны партнёры карта москва санкт-петербург екатеринбург ростов сочи' },
     { title: 'Объекты', meta: 'Торонто, Ванкувер', hash: '#objects', words: 'one york cascade city' },
     { title: 'Отзывы', meta: 'Что говорят клиенты', hash: '#reviews', words: 'клиенты мнения' },
-    { title: 'Где купить', meta: '25 салонов в пяти городах', hash: '#where', words: 'салоны партнёры карта москва санкт-петербург екатеринбург ростов сочи' },
     { title: 'Сертификаты', meta: 'FSC, FloorScore', hash: '#certificates', words: 'environmental choice' },
     { title: 'Укладка и уход', meta: 'Ремонт, уборка, микроклимат', hash: '#care', words: 'влажность' },
     { title: 'Вопросы и ответы', meta: 'Тёплый пол, вода, кухня', hash: '#faq', words: 'хранение замена доски' },
@@ -22,8 +22,8 @@
   // У каждой секции есть пункт меню: при прокрутке подсветка идёт слева направо и не гаснет.
   const NAV_BY_TITLE = {
     'hero-title': '#top', 'advantages-title': '#advantages', 'company-title': '#company',
-    'technology-title': '#technology', 'catalog-title': '#catalog', 'objects-title': '#catalog',
-    'reviews-title': '#catalog', 'where-title': '#where', 'certificates-title': '#info', 'care-title': '#info', 'faq-title': '#info'
+    'technology-title': '#technology', 'catalog-title': '#catalog', 'where-title': '#where',
+    'objects-title': '#info', 'reviews-title': '#info', 'certificates-title': '#info', 'care-title': '#info', 'faq-title': '#info'
   };
   const START_DECORS = 8;
   const SWIPE_CLOSE = 72;
