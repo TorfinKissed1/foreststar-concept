@@ -30,20 +30,25 @@
   // Курсор, срезавший угол мимо списка, успевает вернуться.
   const NAV_LEAVE_MS = 180;
 
-  function lockScroll(locked) {
-    root.style.overflow = locked ? 'hidden' : '';
+  // Окна открываются и поверх друг друга: страница стоит, пока открыто хотя бы одно.
+  const openDialogs = new Set();
+
+  function lockScroll(dialog, locked) {
+    if (locked) openDialogs.add(dialog);
+    else openDialogs.delete(dialog);
+    root.style.overflow = openDialogs.size ? 'hidden' : '';
   }
 
   function openDialog(dialog) {
     if (dialog.open) return;
     dialog.showModal();
-    lockScroll(true);
+    lockScroll(dialog, true);
   }
 
   // Закрытие ждёт конца анимации; таймер страхует, если событие не пришло. Уборка за окном в bindDialog.
   function closeDialog(dialog, closingClass) {
     if (!dialog.open || dialog.classList.contains(closingClass)) return;
-    lockScroll(false);
+    lockScroll(dialog, false);
     if (reduceMotion.matches) {
       dialog.close();
       return;
@@ -59,17 +64,17 @@
     dialog.addEventListener('animationend', finish);
   }
 
-  function bindDialog(dialog, closingClass) {
+  function bindDialog(dialog, closingClass, close) {
     let pressed = null;
     dialog.addEventListener('cancel', function (event) {
       event.preventDefault();
-      closeDialog(dialog, closingClass);
+      close();
     });
     // Повторный Escape браузер исполняет сам, мимо closeDialog: следы закрытия убираются по событию.
     dialog.addEventListener('close', function () {
       dialog.classList.remove(closingClass);
       dialog.style.transform = '';
-      lockScroll(false);
+      lockScroll(dialog, false);
     });
     // Нажатие мимо окна приходит на сам dialog; координаты отсекают нажатия по его пустым полям.
     // Начатое внутри (выделение текста, перемотка) и отпущенное снаружи окно не закрывает.
@@ -79,7 +84,7 @@
       const box = dialog.getBoundingClientRect();
       const inside = event.clientX >= box.left && event.clientX <= box.right &&
         event.clientY >= box.top && event.clientY <= box.bottom;
-      if (!inside) closeDialog(dialog, closingClass);
+      if (!inside) close();
     });
   }
 
@@ -198,6 +203,7 @@
     let startY = null;
     let shift = 0;
     handle.addEventListener('pointerdown', function (event) {
+      if (event.target.closest('button')) return;
       startY = event.clientY;
       shift = 0;
       sheet.style.transition = 'none';
@@ -223,11 +229,7 @@
     handle.addEventListener('pointercancel', release);
   }
 
-  // Без скрипта «Меню» ведёт якорем к списку разделов в подвале; со скриптом открывает лист.
-  function initMenu() {
-    const sheet = document.querySelector('[data-menu]');
-    const opener = document.querySelector('[data-menu-open]');
-    if (!sheet || !opener || typeof sheet.showModal !== 'function') return;
+  function initSheet(sheet, opener) {
     const panel = sheet.querySelector('[data-sheet-panel]');
     const open = function (event) {
       event.preventDefault();
@@ -236,18 +238,36 @@
       // Фокус встаёт на сам лист: иначе браузер обводит первый пункт, и он выглядит выбранным.
       panel.focus({ preventScroll: true });
     };
-    bindDialog(sheet, 'sheet--closing');
+    bindDialog(sheet, 'sheet--closing', function () { closeDialog(sheet, 'sheet--closing'); });
     initSheetSwipe(sheet);
     opener.setAttribute('role', 'button');
     opener.setAttribute('aria-haspopup', 'dialog');
-    opener.setAttribute('aria-controls', 'menu');
+    opener.setAttribute('aria-controls', sheet.id);
     opener.addEventListener('click', open);
     opener.addEventListener('keydown', function (event) {
       if (event.key === ' ') open(event);
     });
-    sheet.querySelectorAll('.sheet__link').forEach(function (link) {
-      link.addEventListener('click', function () {
-        closeAndGo(sheet, 'sheet--closing', link.getAttribute('href'));
+  }
+
+  // Без скрипта «Меню» ведёт якорем к списку разделов в подвале; со скриптом открывает лист.
+  // «Полезная информация» открывает поверх него второй, со своими разделами.
+  function initMenu() {
+    const menu = document.querySelector('[data-menu]');
+    const opener = document.querySelector('[data-menu-open]');
+    if (!menu || !opener || typeof menu.showModal !== 'function') return;
+    const submenu = document.querySelector('[data-submenu]');
+    const submenuOpener = menu.querySelector('[data-submenu-open]');
+    const closeSubmenu = function () { closeDialog(submenu, 'sheet--closing'); };
+    initSheet(menu, opener);
+    initSheet(submenu, submenuOpener);
+    submenu.querySelector('[data-submenu-back]').addEventListener('click', closeSubmenu);
+    [menu, submenu].forEach(function (sheet) {
+      sheet.querySelectorAll('.sheet__link').forEach(function (link) {
+        if (link === submenuOpener) return;
+        link.addEventListener('click', function () {
+          closeSubmenu();
+          closeAndGo(menu, 'sheet--closing', link.getAttribute('href'));
+        });
       });
     });
   }
@@ -360,7 +380,7 @@
     const status = dialog.querySelector('[data-search-status]');
     const decors = collectDecors();
     const close = function () { closeDialog(dialog, 'search--closing'); };
-    bindDialog(dialog, 'search--closing');
+    bindDialog(dialog, 'search--closing', close);
     document.querySelectorAll('[data-search-open]').forEach(function (button) {
       button.hidden = false;
       button.addEventListener('click', function () {
@@ -387,10 +407,9 @@
     const dialog = document.querySelector('[data-viewer]');
     if (!dialog || typeof dialog.showModal !== 'function') return;
     const video = dialog.querySelector('[data-viewer-video]');
-    bindDialog(dialog, 'viewer--closing');
-    dialog.querySelector('[data-viewer-close]').addEventListener('click', function () {
-      closeDialog(dialog, 'viewer--closing');
-    });
+    const close = function () { closeDialog(dialog, 'viewer--closing'); };
+    bindDialog(dialog, 'viewer--closing', close);
+    dialog.querySelector('[data-viewer-close]').addEventListener('click', close);
     document.addEventListener('clip:open', function (event) {
       const clip = event.detail;
       dialog.style.setProperty('--clip-ratio', clip.ratio);
@@ -411,7 +430,7 @@
     });
   }
 
-  // Фото декора раскрывается на всё окно. Любое нажатие складывает его обратно; без скрипта ссылка ведёт на сам файл.
+  // Фото декора раскрывается на всё окно, нажатия по нему разбирает photo-zoom.js; без скрипта ссылка ведёт на сам файл.
   function initPhoto() {
     const dialog = document.querySelector('[data-photo]');
     if (!dialog || typeof dialog.showModal !== 'function') return;
@@ -430,11 +449,13 @@
     };
     const close = function () {
       if (dialog.open) aim();
+      zoom.reset();
       closeDialog(dialog, 'photo--closing');
     };
+    const zoom = window.createPhotoZoom(dialog, image);
     dialog.prepend(image);
-    bindDialog(dialog, 'photo--closing');
-    dialog.addEventListener('click', close);
+    bindDialog(dialog, 'photo--closing', close);
+    dialog.querySelector('[data-photo-close]').addEventListener('click', close);
     document.querySelectorAll('[data-photo-open]').forEach(function (link) {
       link.setAttribute('aria-haspopup', 'dialog');
       link.addEventListener('click', function (event) {
@@ -448,10 +469,14 @@
         image.src = link.href;
         dialog.style.setProperty('--photo-ratio', link.getAttribute('data-photo-ratio'));
         openDialog(dialog);
+        zoom.opened();
         aim();
       });
     });
-    dialog.addEventListener('close', function () { image.removeAttribute('src'); });
+    dialog.addEventListener('close', function () {
+      zoom.reset();
+      image.removeAttribute('src');
+    });
   }
 
   /* Заставка скрыта стилями, пока открыт адрес #top. Уйди с него ссылкой, и её анимация началась бы заново. */

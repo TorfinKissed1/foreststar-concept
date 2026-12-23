@@ -35,7 +35,9 @@
   animation: veil-out 0.26s ease-in forwards;
 }
 
+/* Высота с запасом на шесть пунктов: второй лист меню целиком закрывает первый. */
 .sheet__panel {
+  min-height: min(460px, 86dvh);
   max-height: 86dvh;
   padding: 0 var(--gutter) max(28px, env(safe-area-inset-bottom, 0px));
   overflow-y: auto;
@@ -86,19 +88,25 @@
   font-weight: 500;
 }
 
-/* Разделы «Полезной информации» в две колонки. */
-.sheet__sub {
-  display: flex;
-  flex-wrap: wrap;
-  padding-top: 6px;
+.sheet__arrow {
+  width: 22px;
+  height: 22px;
+  margin-left: auto;
+  fill: none;
+  stroke: var(--color-leaf);
+  stroke-width: 1.5;
 }
 
-.sheet__link--sub {
-  flex: 0 0 50%;
-  min-height: 44px;
-  border-bottom: 0;
-  color: var(--color-paper-muted);
-  font-size: 16px;
+/* Второй лист: рядом с заголовком стрелка назад, её рисунок вровень с краем пунктов. */
+.sheet__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.sheet__back {
+  margin: -7px 0 0 -11px;
+  transform: scaleX(-1);
 }
 
 @keyframes sheet-in {
@@ -411,16 +419,24 @@
   --from-scale: 0.5;
   /* На широком окне доска показана не уже карточки 4:5, на телефоне снимок виден целиком. */
   --box-ratio: max(var(--photo-ratio), 0.8);
-  width: min(100vw, 100vh * var(--box-ratio));
+  --box-width: min(100vw, 100vh * var(--box-ratio));
+  width: var(--box-width);
   max-width: none;
   max-height: none;
   margin: auto;
   padding: 0;
-  overflow: hidden;
+  /* Приближённое фото выходит за своё окно и занимает весь экран. */
+  overflow: visible;
   border: 0;
   background: var(--color-forest);
   color: var(--color-paper);
-  cursor: zoom-out;
+  cursor: zoom-in;
+  /* Нажатие и сдвиг разбирает photo-zoom.js, щипок остаётся за браузером. */
+  touch-action: pinch-zoom;
+}
+
+.photo--zoomed {
+  cursor: grab;
 }
 
 @media (max-aspect-ratio: 4/5) {
@@ -468,6 +484,19 @@
   aspect-ratio: var(--box-ratio);
   background: center / cover;
   object-fit: cover;
+  transition: transform 0.32s ease-out;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.photo__image--dragged {
+  cursor: grabbing;
+  transition-duration: 0s;
+}
+
+/* Приближение снимается вместе со складыванием окна в карточку. */
+.photo--closing .photo__image {
+  transition: transform 0.26s ease-in;
 }
 
 .photo__close {
@@ -475,4 +504,10 @@
   top: 12px;
   right: 12px;
   background: var(--color-forest-veil);
+  transition: color var(--transition), transform 0.32s ease-out;
+}
+
+/* У приближённого фото крестик уходит в угол экрана. */
+.photo--zoomed .photo__close {
+  transform: translateX(calc((100vw - var(--box-width)) / 2));
 }
