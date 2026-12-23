@@ -17,7 +17,7 @@
     { title: 'Сертификаты', meta: 'FSC, FloorScore', hash: '#certificates', words: 'environmental choice' },
     { title: 'Укладка и уход', meta: 'Ремонт, уборка, микроклимат', hash: '#care', words: 'влажность' },
     { title: 'Вопросы и ответы', meta: 'Тёплый пол, вода, кухня', hash: '#faq', words: 'хранение замена доски' },
-    { title: 'Офис и реквизиты', meta: 'Москва, ул. Одесская, 2', hash: '#footer', words: 'контакты адрес telegram форестар рус' }
+    { title: 'Контакты', meta: 'Москва, ул. Одесская, 2', hash: '#footer', words: 'офис реквизиты адрес telegram форестар рус' }
   ];
   // У каждой секции есть пункт меню: при прокрутке подсветка идёт слева направо и не гаснет.
   const NAV_BY_TITLE = {
@@ -27,6 +27,8 @@
   };
   const START_DECORS = 8;
   const SWIPE_CLOSE = 72;
+  // Курсор, срезавший угол мимо списка, успевает вернуться.
+  const NAV_LEAVE_MS = 180;
 
   function lockScroll(locked) {
     root.style.overflow = locked ? 'hidden' : '';
@@ -138,6 +140,59 @@
     sections.forEach(function (section) { observer.observe(section); });
   }
 
+  // Без скрипта пункт остаётся якорем; со скриптом раскрывает список своих разделов.
+  function initNavGroup() {
+    const group = document.querySelector('[data-nav-group]');
+    if (!group) return;
+    const toggle = group.querySelector('[data-nav-toggle]');
+    let timer = 0;
+    let hovered = false;
+    const isOpen = function () { return group.classList.contains('nav__group--open'); };
+    const setOpen = function (open) {
+      window.clearTimeout(timer);
+      group.classList.toggle('nav__group--open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      if (!open) hovered = false;
+    };
+    const press = function (event) {
+      event.preventDefault();
+      // Список уже открыт наведением: первое нажатие его оставляет, иначе он пропал бы из-под курсора.
+      setOpen(hovered || !isOpen());
+      hovered = false;
+    };
+    toggle.setAttribute('role', 'button');
+    toggle.setAttribute('aria-controls', 'nav-info');
+    setOpen(false);
+    toggle.addEventListener('click', press);
+    toggle.addEventListener('keydown', function (event) {
+      if (event.key === ' ') press(event);
+    });
+    group.addEventListener('pointerenter', function (event) {
+      if (event.pointerType !== 'mouse') return;
+      window.clearTimeout(timer);
+      if (isOpen()) return;
+      setOpen(true);
+      hovered = true;
+    });
+    group.addEventListener('pointerleave', function (event) {
+      if (event.pointerType === 'mouse') timer = window.setTimeout(setOpen, NAV_LEAVE_MS, false);
+    });
+    group.addEventListener('focusout', function (event) {
+      if (event.relatedTarget && !group.contains(event.relatedTarget)) setOpen(false);
+    });
+    group.querySelectorAll('.nav__item').forEach(function (link) {
+      link.addEventListener('click', function () { setOpen(false); });
+    });
+    document.addEventListener('pointerdown', function (event) {
+      if (!group.contains(event.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || !isOpen()) return;
+      if (group.contains(document.activeElement)) toggle.focus();
+      setOpen(false);
+    });
+  }
+
   function initSheetSwipe(sheet) {
     const handle = sheet.querySelector('[data-sheet-handle]');
     let startY = null;
@@ -213,6 +268,11 @@
     });
   }
 
+  // Скрытый на странице раздел не попадает и в поиск.
+  function shownSections() {
+    return SECTIONS.filter(function (entry) { return !document.querySelector(entry.hash).hidden; });
+  }
+
   function matches(entry, words) {
     const haystack = normalize(entry.title + ' ' + entry.meta + ' ' + entry.words);
     return words.every(function (word) {
@@ -250,7 +310,7 @@
 
   function renderResults(box, status, query, decors) {
     const words = normalize(query).split(/\s+/).filter(Boolean);
-    const sections = SECTIONS.filter(function (entry) { return matches(entry, words); });
+    const sections = shownSections().filter(function (entry) { return matches(entry, words); });
     const found = decors.filter(function (entry) { return matches(entry, words); });
     const shown = words.length ? found : found.slice(0, START_DECORS);
     box.textContent = '';
@@ -368,6 +428,7 @@
   initHeader();
   initHeroLogo();
   initNavSpy();
+  initNavGroup();
   initMenu();
   initSearch();
   initViewer();

@@ -11,8 +11,8 @@
   <link rel="stylesheet" href="assets/css/fonts.css?v=1e358edf">
   <link rel="stylesheet" href="assets/css/main.css?v=2ebd5a5a">
   <link rel="stylesheet" href="assets/css/preloader.css?v=5e660204">
-  <link rel="stylesheet" href="assets/css/chrome.css?v=644a9426">
-  <link rel="stylesheet" href="assets/css/overlays.css?v=8f3bff7f">
+  <link rel="stylesheet" href="assets/css/chrome.css?v=48fa51b3">
+  <link rel="stylesheet" href="assets/css/overlays.css?v=8a3e2744">
   <link rel="stylesheet" href="assets/css/hero-room.css?v=60238159">
   <link rel="stylesheet" href="assets/css/room-pick.css?v=be2bad49">
   <link rel="stylesheet" href="assets/css/quick-board.css?v=ae74a976">
@@ -133,7 +133,17 @@
       <a class="nav__link" href="#technology">Технологии<span class="nav__brand"> FOREST STAR</span></a>
       <a class="nav__link" href="#catalog">Каталог</a>
       <a class="nav__link" href="#where">Где купить</a>
-      <a class="nav__link" href="#info">Полезная информация</a>
+      <div class="nav__group" data-nav-group>
+        <a class="nav__link" href="#info" data-nav-toggle>Полезная информация</a>
+        <div class="nav__menu" id="nav-info">
+          <a class="nav__item" href="#objects">Объекты</a>
+          <a class="nav__item" href="#reviews" hidden>Отзывы</a>
+          <a class="nav__item" href="#certificates">Сертификаты</a>
+          <a class="nav__item" href="#care">Укладка и&nbsp;уход</a>
+          <a class="nav__item" href="#faq">Вопросы и&nbsp;ответы</a>
+          <a class="nav__item" href="#footer">Контакты</a>
+        </div>
+      </div>
     </nav>
     <button class="icon-button header__search" type="button" aria-label="Поиск по сайту" data-search-open hidden>
       <svg class="icon-button__icon" aria-hidden="true"><use href="#icon-search"/></svg>
@@ -491,7 +501,7 @@
       </div>
     </section>
 
-    <section class="section section--paper objects" id="objects" aria-labelledby="objects-title">
+    <section class="section section--paper-deep objects" id="objects" aria-labelledby="objects-title">
       <div class="container objects__inner">
         <div class="objects__intro" data-reveal>
           <h2 class="title" id="objects-title">Объекты</h2>
@@ -538,7 +548,7 @@
       </div>
     </section>
 
-    <section class="section section--paper-deep reviews" id="reviews" aria-labelledby="reviews-title" data-reviews>
+    <section class="section section--paper-deep reviews" id="reviews" aria-labelledby="reviews-title" data-reviews hidden>
       <div class="container section__head" data-reveal>
         <h2 class="title" id="reviews-title">Что говорят о&nbsp;FOREST&nbsp;STAR</h2>
         <div class="ribbon__arrows" data-ribbon-arrows hidden>
@@ -774,6 +784,14 @@
         <a class="sheet__link" href="#catalog">Каталог</a>
         <a class="sheet__link" href="#where">Где купить</a>
         <a class="sheet__link" href="#info">Полезная информация</a>
+        <div class="sheet__sub">
+          <a class="sheet__link sheet__link--sub" href="#objects">Объекты</a>
+          <a class="sheet__link sheet__link--sub" href="#reviews" hidden>Отзывы</a>
+          <a class="sheet__link sheet__link--sub" href="#certificates">Сертификаты</a>
+          <a class="sheet__link sheet__link--sub" href="#care">Укладка и&nbsp;уход</a>
+          <a class="sheet__link sheet__link--sub" href="#faq">Вопросы и&nbsp;ответы</a>
+          <a class="sheet__link sheet__link--sub" href="#footer">Контакты</a>
+        </div>
       </nav>
     </div>
   </dialog>
@@ -799,7 +817,7 @@
     </button>
   </dialog>
 
-  <script src="assets/js/ui.js?v=ec81e3d2"></script>
+  <script src="assets/js/ui.js?v=266dcfd5"></script>
   <script src="assets/js/quick.js?v=a9b4dcdb"></script>
   <script src="assets/js/sections.js?v=d7e707d4"></script>
   <script src="assets/js/where.js?v=d41bd4da"></script>

@@ -56,6 +56,7 @@
 
 .nav {
   display: flex;
+  align-items: center;
   gap: clamp(16px, 1.8vw, 40px);
 }
 
@@ -92,6 +93,51 @@
 
 @media (hover: hover) {
   .nav__link:hover {
+    color: var(--color-paper);
+  }
+}
+
+/* Группа высотой с шапку: между пунктом и списком нет щели, на которой он закрылся бы под курсором. */
+.nav__group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--header-h);
+}
+
+/* Текст списка стоит по левому краю пункта. */
+.nav__menu {
+  position: absolute;
+  top: 100%;
+  left: -24px;
+  display: flex;
+  flex-direction: column;
+  min-width: calc(100% + 48px);
+  padding: 10px 24px 16px;
+  border: 1px solid var(--color-paper-line);
+  background: var(--color-forest);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+}
+
+.nav__group--open .nav__menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.nav__item {
+  padding: 11px 0;
+  color: var(--color-paper-muted);
+  font: 500 15px / 1.2 var(--font-text);
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+
+@media (hover: hover) {
+  .nav__item:hover {
     color: var(--color-paper);
   }
 }

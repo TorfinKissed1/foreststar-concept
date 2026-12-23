@@ -138,14 +138,14 @@
   gap: 0.6em;
   max-width: max(calc(37 * var(--u)), 400px);
   color: var(--color-paper-muted);
-  font-size: clamp(15px, calc(1.35 * var(--u)), 20px);
+  font-size: clamp(15px, calc(1.25 * var(--u)), 19px);
   line-height: 1.5;
 }
 
 /* Имя бренда открывает текст первого экрана. */
 .hero__brand {
   color: var(--color-paper);
-  font-weight: 500;
+  font: 500 1.7em / 1.1 var(--font-head);
 }
 
 /* Цена и название города не рвутся на дроби и дефисе. */
@@ -217,7 +217,7 @@
 
   .hero__text {
     max-width: calc(40 * var(--u));
-    font-size: clamp(14px, calc(1.2 * var(--u)), 20px);
+    font-size: clamp(14px, calc(1.12 * var(--u)), 19px);
   }
 
   .hero__actions {

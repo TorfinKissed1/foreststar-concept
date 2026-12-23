@@ -86,6 +86,21 @@
   font-weight: 500;
 }
 
+/* Разделы «Полезной информации» в две колонки. */
+.sheet__sub {
+  display: flex;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+
+.sheet__link--sub {
+  flex: 0 0 50%;
+  min-height: 44px;
+  border-bottom: 0;
+  color: var(--color-paper-muted);
+  font-size: 16px;
+}
+
 @keyframes sheet-in {
   from {
     transform: translateY(100%);
