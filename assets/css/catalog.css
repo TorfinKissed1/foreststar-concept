@@ -1,4 +1,4 @@
-/* Каталог: породы, форматы, лента декоров. Объекты. */
+/* Каталог: породы, лента декоров. Объекты. */
 
 .catalog {
   padding-bottom: clamp(56px, 7vw, 112px);
@@ -61,71 +61,6 @@
 @media (hover: hover) {
   .species__card:hover {
     border-color: var(--color-leaf);
-  }
-}
-
-.formats {
-  display: flex;
-  align-items: center;
-  gap: clamp(32px, 6vw, 112px);
-  padding-block: clamp(44px, min(6vw, 7vh), 96px);
-}
-
-.formats__media {
-  flex: 0 1 320px;
-  min-width: 0;
-}
-
-.formats__body {
-  display: flex;
-  flex: 1 1 0;
-  flex-direction: column;
-  gap: var(--stack-gap);
-  min-width: 0;
-}
-
-.formats__list {
-  border-top: 1px solid var(--line);
-}
-
-.formats__item {
-  border-bottom: 1px solid var(--line);
-}
-
-.formats__note {
-  color: var(--text-muted);
-}
-
-.format {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 6px 32px;
-  padding: clamp(14px, 1.5vw, 22px) 0;
-  transition: color var(--transition);
-}
-
-.format__name {
-  font: 500 var(--fs-h3) / 1.12 var(--font-head);
-  letter-spacing: var(--track-head);
-  text-transform: uppercase;
-}
-
-.format__text {
-  flex: 0 1 25em;
-  color: var(--text-muted);
-}
-
-@media (min-width: 1025px) {
-  .format {
-    padding-block: min(var(--row-pad), 22px);
-  }
-}
-
-@media (hover: hover) {
-  .format:hover {
-    color: var(--color-leaf);
   }
 }
 
@@ -349,11 +284,6 @@
 }
 
 @media (max-width: 1024px) {
-  /* На планшете и телефоне ролик с вариантами укладки жмётся к краю и ничего не добавляет к списку. */
-  .formats__media {
-    display: none;
-  }
-
   .objects__inner {
     flex-direction: column;
   }

@@ -369,10 +369,6 @@ address {
   background: var(--color-paper-fill);
 }
 
-.frame--portrait {
-  aspect-ratio: 3 / 4;
-}
-
 .frame__media {
   width: 100%;
   height: 100%;

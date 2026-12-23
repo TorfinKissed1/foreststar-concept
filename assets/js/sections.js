@@ -1,4 +1,4 @@
-/* Поведение секций: появление блоков, ролики, лента декоров, слои доски, вопросы и ответы. */
+/* Поведение секций: появление блоков, ролики, лента декоров, таблица размеров, вопросы и ответы. */
 (function () {
   'use strict';
 
@@ -8,6 +8,7 @@
   const FOUND_MS = 2600;
   const DRAG_START = 5;
   const ANSWER_MS = 420;
+  const HINT_MS = 4200;
 
   function scrollMode() {
     return reduceMotion.matches ? 'auto' : 'smooth';
@@ -248,6 +249,39 @@
     document.addEventListener('decor:show', function (event) { showDecor(ribbon, event.detail); });
   }
 
+  // Подсказка с рукой появляется один раз, когда таблица не влезла по ширине и доехала до экрана.
+  function showSizesHint(root, track) {
+    const hint = root.querySelector('[data-sizes-hint]');
+    const observer = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting || !root.classList.contains('sizes--more')) return;
+      observer.disconnect();
+      root.classList.add('sizes--hint');
+      setTimeout(function () { root.classList.remove('sizes--hint'); }, HINT_MS);
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 1 });
+    observer.observe(hint);
+    track.addEventListener('scroll', function () {
+      observer.disconnect();
+      root.classList.remove('sizes--hint');
+    }, { once: true, passive: true });
+  }
+
+  function initSizes() {
+    const root = document.querySelector('[data-sizes]');
+    if (!root) return;
+    const track = root.querySelector('[data-sizes-scroll]');
+    function sync() {
+      const hidden = track.scrollWidth - track.clientWidth;
+      root.classList.toggle('sizes--more', hidden - track.scrollLeft > 2);
+      // С клавиатуры на таблицу встают, только когда её есть куда листать.
+      if (hidden > 2) track.tabIndex = 0;
+      else track.removeAttribute('tabindex');
+    }
+    track.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+    if (canObserve) showSizesHint(root, track);
+  }
+
   // Высоту вопроса ведёт скрипт: сам details раскрывается и схлопывается рывком.
   // Повторное нажатие посреди движения разворачивает его с того же места.
   function toggleAnswer(item) {
@@ -283,5 +317,6 @@
   initVideos();
   initRibbon();
   initReviews();
+  initSizes();
   initFaq();
 })();
