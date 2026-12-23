@@ -8,7 +8,7 @@
   const FOUND_MS = 2600;
   const DRAG_START = 5;
   const ANSWER_MS = 420;
-  const HINT_MS = 4200;
+  const FOLD_PEEK = 72;
 
   function scrollMode() {
     return reduceMotion.matches ? 'auto' : 'smooth';
@@ -249,14 +249,13 @@
     document.addEventListener('decor:show', function (event) { showDecor(ribbon, event.detail); });
   }
 
-  // Подсказка с рукой появляется один раз, когда таблица не влезла по ширине и доехала до экрана.
+  // Подсказка с рукой появляется, когда таблица не влезла по ширине, и держится до первого листания.
   function showSizesHint(root, track) {
     const hint = root.querySelector('[data-sizes-hint]');
     const observer = new IntersectionObserver(function (entries) {
       if (!entries[0].isIntersecting || !root.classList.contains('sizes--more')) return;
       observer.disconnect();
       root.classList.add('sizes--hint');
-      setTimeout(function () { root.classList.remove('sizes--hint'); }, HINT_MS);
     }, { rootMargin: '0px 0px -12% 0px', threshold: 1 });
     observer.observe(hint);
     track.addEventListener('scroll', function () {
@@ -265,19 +264,60 @@
     }, { once: true, passive: true });
   }
 
+  // Свёрнутая таблица кончается посреди первого скрытого формата. Без скрипта она открыта целиком.
+  function initSizesFold(root, track) {
+    const button = root.querySelector('[data-sizes-toggle]');
+    const extra = Array.from(root.querySelectorAll('[data-sizes-extra]'));
+    const page = document.documentElement;
+    let folded = true;
+    let motion = null;
+    let release = 0;
+    function foldedHeight() {
+      return extra[0].offsetTop + FOLD_PEEK;
+    }
+    function apply() {
+      track.style.height = folded ? foldedHeight() + 'px' : '';
+      root.classList.toggle('sizes--folded', folded);
+      button.textContent = folded ? 'Развернуть таблицу' : 'Свернуть таблицу';
+      button.setAttribute('aria-expanded', String(!folded));
+      // Ссылки под срезом не должны ловить фокус.
+      extra.forEach(function (group) { group.inert = folded; });
+    }
+    button.addEventListener('click', function () {
+      const from = track.offsetHeight;
+      if (motion) motion.cancel();
+      // Иначе браузер удерживает на месте кнопку под таблицей и уводит вверх сами строки.
+      page.style.overflowAnchor = 'none';
+      clearTimeout(release);
+      release = setTimeout(function () { page.style.overflowAnchor = ''; }, ANSWER_MS + 200);
+      folded = !folded;
+      apply();
+      if (folded && root.getBoundingClientRect().top < 0) root.scrollIntoView({ behavior: scrollMode() });
+      if (reduceMotion.matches) return;
+      motion = track.animate({ height: [from + 'px', track.offsetHeight + 'px'] }, { duration: ANSWER_MS, easing: 'ease-in-out' });
+    });
+    window.addEventListener('resize', function () { if (folded) apply(); });
+    button.hidden = false;
+    apply();
+  }
+
   function initSizes() {
     const root = document.querySelector('[data-sizes]');
     if (!root) return;
     const track = root.querySelector('[data-sizes-scroll]');
+    const hint = root.querySelector('[data-sizes-hint]');
+    const firstRow = root.querySelector('.sizes__caption');
     function sync() {
       const hidden = track.scrollWidth - track.clientWidth;
       root.classList.toggle('sizes--more', hidden - track.scrollLeft > 2);
       // С клавиатуры на таблицу встают, только когда её есть куда листать.
       if (hidden > 2) track.tabIndex = 0;
       else track.removeAttribute('tabindex');
+      hint.style.top = firstRow.offsetTop + firstRow.offsetHeight / 2 + 'px';
     }
     track.addEventListener('scroll', sync, { passive: true });
     window.addEventListener('resize', sync);
+    initSizesFold(root, track);
     sync();
     if (canObserve) showSizesHint(root, track);
   }

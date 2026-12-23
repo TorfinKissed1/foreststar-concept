@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="assets/css/sections.css?v=7f6a2060">
   <link rel="stylesheet" href="assets/css/technology.css?v=91e18610">
   <link rel="stylesheet" href="assets/css/catalog.css?v=5b815d0a">
-  <link rel="stylesheet" href="assets/css/sizes.css?v=9ddb4284">
+  <link rel="stylesheet" href="assets/css/sizes.css?v=f2b1b2db">
   <link rel="stylesheet" href="assets/css/reviews.css?v=52c3be12">
   <link rel="stylesheet" href="assets/css/where.css?v=bc3e539f">
   <link rel="stylesheet" href="assets/css/info.css?v=b38b23a5">
@@ -305,7 +305,7 @@
         <div class="sizes" data-reveal data-sizes>
           <h3 class="subtitle" id="sizes-title">Форматы и&nbsp;размеры</h3>
           <div class="sizes__view">
-            <div class="sizes__scroll" role="region" aria-labelledby="sizes-title" data-sizes-scroll>
+            <div class="sizes__scroll" id="sizes-table" role="region" aria-labelledby="sizes-title" data-sizes-scroll>
               <!-- inline:sizes:start --><table class="sizes__table">
               <thead><tr><th class="sizes__head sizes__head--format" scope="col">Формат</th><th class="sizes__head sizes__head--wood" scope="col">Порода</th><th class="sizes__head" scope="col">Толщина доски,&nbsp;мм</th><th class="sizes__head" scope="col">Толщина ценной породы,&nbsp;мм</th><th class="sizes__head" scope="col">Ширина,&nbsp;мм</th><th class="sizes__head" scope="col">Длина,&nbsp;мм</th><th class="sizes__head" scope="col">В&nbsp;упаковке, шт</th><th class="sizes__head" scope="col">В&nbsp;упаковке, м²</th></tr></thead>
               <tbody>
@@ -320,18 +320,18 @@
               <tr><th class="sizes__format" rowspan="2" scope="rowgroup"><a class="sizes__link" href="#decors" data-filter-link="plank">Палуба средняя</a></th><th class="sizes__wood" scope="row">Дуб белый американский</th><td class="sizes__cell">13,5</td><td class="sizes__cell">2</td><td class="sizes__cell">161</td><td class="sizes__cell">600-2100</td><td class="sizes__cell">6</td><td class="sizes__cell">2,0286</td></tr>
               <tr><th class="sizes__wood" scope="row">Ясень европейский</th><td class="sizes__cell">13,5</td><td class="sizes__cell">2</td><td class="sizes__cell">152</td><td class="sizes__cell">600-1930</td><td class="sizes__cell">8</td><td class="sizes__cell">2,3408</td></tr>
               </tbody>
-              <tbody>
+              <tbody data-sizes-extra>
               <tr class="sizes__caption"><th class="sizes__title" colspan="7" scope="rowgroup"><a class="sizes__link" href="#decors" data-filter-link="elka">Английская ёлка</a></th></tr>
               <tr><th class="sizes__format" rowspan="3" scope="rowgroup"><a class="sizes__link" href="#decors" data-filter-link="elka">Английская ёлка</a></th><th class="sizes__wood" scope="row">Дуб маньчжурский</th><td class="sizes__cell">14,5</td><td class="sizes__cell">3</td><td class="sizes__cell">125</td><td class="sizes__cell">700</td><td class="sizes__cell">20</td><td class="sizes__cell">1,75</td></tr>
               <tr><th class="sizes__wood" scope="row">Дуб белый американский</th><td class="sizes__cell">14,5</td><td class="sizes__cell">3</td><td class="sizes__cell">119</td><td class="sizes__cell">595</td><td class="sizes__cell">20</td><td class="sizes__cell">1,41</td></tr>
               <tr><th class="sizes__wood" scope="row">Орех американский</th><td class="sizes__cell">14,5</td><td class="sizes__cell">3</td><td class="sizes__cell">125</td><td class="sizes__cell">750</td><td class="sizes__cell">20</td><td class="sizes__cell">1,875</td></tr>
               </tbody>
-              <tbody>
+              <tbody data-sizes-extra>
               <tr class="sizes__caption"><th class="sizes__title" colspan="7" scope="rowgroup"><a class="sizes__link" href="#decors" data-filter-link="elka">Французская ёлка</a></th></tr>
               <tr><th class="sizes__format" rowspan="2" scope="rowgroup"><a class="sizes__link" href="#decors" data-filter-link="elka">Французская ёлка</a></th><th class="sizes__wood" scope="row">Дуб маньчжурский</th><td class="sizes__cell">14,5</td><td class="sizes__cell">3</td><td class="sizes__cell">125</td><td class="sizes__cell">575</td><td class="sizes__cell">20</td><td class="sizes__cell">1,43</td></tr>
               <tr><th class="sizes__wood" scope="row">Дуб белый американский</th><td class="sizes__cell">14,5</td><td class="sizes__cell">3</td><td class="sizes__cell">119</td><td class="sizes__cell">681</td><td class="sizes__cell">20</td><td class="sizes__cell">1,62</td></tr>
               </tbody>
-              <tbody>
+              <tbody data-sizes-extra>
               <tr class="sizes__caption"><th class="sizes__title" colspan="7" scope="rowgroup"><a class="sizes__link" href="#decors" data-filter-link="versal">Модуль Версаль</a></th></tr>
               <tr><th class="sizes__format" rowspan="1" scope="rowgroup"><a class="sizes__link" href="#decors" data-filter-link="versal">Модуль Версаль</a></th><th class="sizes__wood" scope="row">Дуб</th><td class="sizes__cell">15</td><td class="sizes__cell">4</td><td class="sizes__cell">800</td><td class="sizes__cell">800</td><td class="sizes__cell">2</td><td class="sizes__cell">1,28</td></tr>
               </tbody>
@@ -339,9 +339,10 @@
             </div>
             <div class="sizes__hint" aria-hidden="true" data-sizes-hint>
               <svg class="sizes__hand"><use href="#icon-hand"/></svg>
-              <span>Листайте вбок</span>
+              <span>Листайте<br>вбок</span>
             </div>
           </div>
+          <button class="button button--line-light sizes__toggle" type="button" aria-controls="sizes-table" data-sizes-toggle hidden>Развернуть таблицу</button>
         </div>
       </div>
       <div class="ribbon" id="decors" data-ribbon>
@@ -840,7 +841,7 @@
   <script src="assets/js/photo-zoom.js?v=8a3a396d"></script>
   <script src="assets/js/ui.js?v=9eed4bd3"></script>
   <script src="assets/js/quick.js?v=a9b4dcdb"></script>
-  <script src="assets/js/sections.js?v=0ddfb5ed"></script>
+  <script src="assets/js/sections.js?v=4109b1e7"></script>
   <script src="assets/js/where.js?v=d41bd4da"></script>
   <script src="assets/js/map.js?v=210a8bc6"></script>
 </body>
