@@ -211,6 +211,37 @@
   line-height: 1.4;
 }
 
+/* Каталог длиннее окна: по окну занимают его части, породы с заголовком, таблица размеров и лента декоров. */
+@media (min-width: 1025px) {
+  .catalog {
+    padding-bottom: 0;
+  }
+
+  .species {
+    padding-bottom: var(--section-pad);
+  }
+
+  .species__card {
+    height: calc(var(--screen) - 2 * var(--section-pad) - var(--head-gap) - 1.04 * var(--fs-h2));
+    min-height: 240px;
+    max-height: 48vw;
+    aspect-ratio: auto;
+  }
+
+  .ribbon {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: var(--screen);
+    padding-block: var(--section-pad);
+    scroll-margin-top: 0;
+  }
+
+  .decor {
+    --card: clamp(180px, min(18vw, 36vh), 340px);
+  }
+}
+
 @media (max-width: 768px) {
   /* Фильтры на телефоне идут одной строкой и листаются вбок, стрелки ленты не нужны: её ведут пальцем. */
   .ribbon__filters {

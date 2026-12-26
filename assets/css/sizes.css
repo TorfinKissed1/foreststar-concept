@@ -169,6 +169,13 @@
   }
 }
 
+@media (min-width: 1025px) {
+  .sizes {
+    justify-content: center;
+    min-height: var(--screen);
+  }
+}
+
 @media (max-width: 1024px) {
   /* Формат переезжает из столбца в строку над своими породами: ширина нужна размерам. */
   .sizes__caption {

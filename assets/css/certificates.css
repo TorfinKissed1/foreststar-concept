@@ -161,6 +161,42 @@
   }
 }
 
+/* На компьютере полоса занимает всё окно, знаки крупнее. */
+@media (min-width: 1025px) {
+  .certificates__text {
+    gap: var(--head-gap);
+  }
+
+  .certificates__description {
+    font-size: var(--fs-lead);
+  }
+
+  .certificates__group {
+    flex: 0 0 58%;
+    gap: clamp(28px, 6vh, 64px);
+  }
+
+  .certificates__list {
+    gap: 0;
+    width: 100%;
+    border-block: 1px solid var(--line);
+  }
+
+  .certificate {
+    flex: 1 1 0;
+    gap: clamp(16px, 3vh, 32px);
+    padding: clamp(24px, 6vh, 64px) clamp(16px, 2vw, 32px);
+  }
+
+  .certificate:not(:first-child) {
+    border-left: 1px solid var(--line);
+  }
+
+  .certificate__logo {
+    height: clamp(96px, 20vh, 190px);
+  }
+}
+
 @media (max-width: 1024px) {
   .certificates__inner {
     flex-direction: column;

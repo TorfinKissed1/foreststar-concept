@@ -51,6 +51,8 @@
   --header-h: 72px;
   --dock-h: 0px;
   --scroll-pad: var(--header-h);
+  /* Окно под шапкой. */
+  --screen: calc(100vh - var(--header-h));
   --transition: 0.3s ease;
 }
 
@@ -187,6 +189,16 @@ address {
 
 .section {
   padding-block: var(--section-pad);
+}
+
+/* На компьютере секция занимает окно под шапкой целиком: следующая снизу не выглядывает. */
+@media (min-width: 1025px) {
+  .section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: var(--screen);
+  }
 }
 
 .section--dark {

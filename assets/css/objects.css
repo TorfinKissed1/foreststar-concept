@@ -119,7 +119,7 @@
 @media (min-width: 1025px) {
   .objects__film {
     width: 100%;
-    max-height: min(42vh, 100vh - 430px);
+    max-height: min(42vh, 100vh - 460px);
   }
 
   .object__media {
