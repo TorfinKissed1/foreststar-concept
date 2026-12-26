@@ -5,11 +5,11 @@
 
   const FLOOR = { width: 11000, depth: 5600 };
   const HALF = Math.SQRT1_2;
-  const HORIZON = 0.31;
-  // Камера рендера: фокус в долях кадра, сдвиг и высота в метрах, верх полосы пола в долях высоты кадра.
+  // Камера рендера: фокус, горизонт и верх полосы пола в долях кадра, сдвиг и высота в метрах.
+  // Камера смотрит вниз, поэтому горизонт выше кадра и доля отрицательная.
   const VIEWS = {
-    desk: { focal: 26 / 36, shift: 0, height: 1.6, ratio: 16 / 9, top: 0.6, size: [2000, 450] },
-    phone: { focal: 45 / 36, shift: 2.3, height: 1.55, ratio: 0.8, top: 0.5275, size: [960, 567] }
+    desk: { focal: 28 / 36, shift: 0, height: 2.9, horizon: -0.16, ratio: 16 / 9, top: 0.4, size: [2000, 675] },
+    phone: { focal: 45 / 36, shift: 2.3, height: 2.85, horizon: -0.01, ratio: 0.8, top: 0.385, size: [960, 738] }
   };
   const NEAR = 1.4;
   const WAVE_MS = 950;
@@ -95,7 +95,7 @@
     // Доска, что уходит под камеру, обрезается: за плоскостью камеры проекция выворачивается.
     const depth = Math.max(point[1], -800) / 1000 + NEAR;
     const across = 0.5 + view.focal * (point[0] / 1000 - FLOOR.width / 2000 - view.shift) / depth;
-    const down = HORIZON + view.focal * view.height / depth * view.ratio;
+    const down = view.horizon + view.focal * view.height / depth * view.ratio;
     return [across * view.size[0], (down - view.top) / (1 - view.top) * view.size[1]];
   }
 
@@ -108,7 +108,7 @@
 
   // Планки кадра с очередью: чем дальше от нажатого образца по полу, тем позже.
   function schedule(view, decor, origin) {
-    const nearest = view.focal * view.height * view.ratio / (1 - HORIZON);
+    const nearest = view.focal * view.height * view.ratio / (1 - view.horizon);
     const startX = (origin - 0.5) * nearest / view.focal + view.shift;
     const boards = layout(decor).map(function (points, index) {
       const x = (points[0][0] + points[2][0]) / 2000 - FLOOR.width / 2000;
