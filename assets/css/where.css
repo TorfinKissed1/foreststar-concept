@@ -277,7 +277,7 @@
 .city-panel__item {
   display: flex;
   flex-direction: column;
-  padding: clamp(5px, 0.9vh, 9px) 0;
+  padding: clamp(3px, 1.2vh - 4px, 9px) 0;
   border-bottom: 1px solid var(--line);
 }
 
@@ -419,28 +419,17 @@
   }
 }
 
-/* Телефон и невысокое окно ноутбука: салоны в две колонки, сеть с несколькими адресами во всю ширину. */
-@media (max-width: 880px), (min-width: 1200px) and (max-height: 1000px) {
+/* Телефон и компьютер: салоны в две колонки, каждый адрес своей строкой. */
+@media (max-width: 880px), (min-width: 1200px) {
   .city-panel__list {
     display: grid;
-    grid-auto-flow: dense;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 20px;
-  }
-
-  .city-panel__item--wide {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: subgrid;
-  }
-
-  .city-panel__item--wide .city-panel__salon {
-    grid-column: 1 / -1;
   }
 }
 
 /* Колонка шире, чтобы длинный адрес в половину списка вставал в одну строку. */
-@media (min-width: 1200px) and (max-height: 1000px) {
+@media (min-width: 1200px) {
   .where__head,
   .where__body {
     width: min(51%, 720px);
@@ -448,12 +437,5 @@
 
   .where__panels {
     flex-grow: 1.9;
-  }
-}
-
-/* На телефоне адрес в половину ширины рвётся на две строки: у сети адреса идут столбиком. */
-@media (max-width: 600px) {
-  .city-panel__item--wide {
-    display: flex;
   }
 }
