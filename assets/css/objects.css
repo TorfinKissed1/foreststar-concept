@@ -1,0 +1,151 @@
+/* Объекты: слева текст о поставщике, справа широкий ролик и под ним две карточки с роликами объектов. */
+
+.objects__inner {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(28px, 4vw, 72px);
+}
+
+.objects__intro {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--stack-gap);
+  min-width: 0;
+}
+
+.objects__text {
+  max-width: 44em;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.objects__link {
+  color: var(--color-forest);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color var(--transition);
+}
+
+.reasons {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(5px, 0.9vh, 10px);
+  max-width: 44em;
+}
+
+.reasons__item {
+  position: relative;
+  padding-left: 20px;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.reasons__item::before {
+  position: absolute;
+  top: 0.5em;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  content: "";
+}
+
+.objects__list {
+  display: grid;
+  flex: 0 0 53%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  min-width: 0;
+}
+
+.objects__film {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+}
+
+.object {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+}
+
+.object__media {
+  flex: 0 0 40%;
+  aspect-ratio: 3 / 4;
+}
+
+.object__body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.object__place {
+  color: var(--accent);
+  font: 500 12px / 1.2 var(--font-text);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+
+.object__text,
+.object__spec {
+  font-size: var(--fs-small);
+  line-height: 1.45;
+}
+
+.object__text {
+  color: var(--text-muted);
+}
+
+.object__spec {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+@media (hover: hover) {
+  .objects__link:hover {
+    color: var(--accent);
+  }
+}
+
+/* Ролик и карточки вместе не выше окна: кадр сжимается по высоте, на низком ноутбуке он шире, чем 16:9. */
+@media (min-width: 1025px) {
+  .objects__film {
+    width: 100%;
+    max-height: min(42vh, 100vh - 430px);
+  }
+
+  .object__media {
+    max-height: 30vh;
+  }
+
+  .object__title {
+    font-size: min(1.4vw, 21px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .objects__inner {
+    flex-direction: column;
+  }
+
+  .objects__intro,
+  .objects__list {
+    flex: none;
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .objects__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}

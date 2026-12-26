@@ -211,90 +211,6 @@
   line-height: 1.4;
 }
 
-.objects__inner {
-  display: flex;
-  align-items: flex-start;
-  gap: clamp(28px, 4vw, 72px);
-}
-
-.objects__intro {
-  display: flex;
-  flex: 0 1 300px;
-  flex-direction: column;
-  gap: var(--stack-gap);
-  min-width: 0;
-}
-
-.objects__list {
-  display: grid;
-  flex: 1 1 0;
-  grid-template-columns: repeat(4, minmax(0, 260px));
-  justify-content: space-between;
-  gap: var(--gap);
-  min-width: 0;
-}
-
-.object {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-}
-
-.object__media {
-  width: 100%;
-  margin-bottom: 8px;
-  aspect-ratio: 3 / 4;
-  background: var(--color-forest-line);
-  object-fit: cover;
-}
-
-.object__place {
-  color: var(--accent);
-  font: 500 12px / 1.2 var(--font-text);
-  letter-spacing: var(--track-caps);
-  text-transform: uppercase;
-}
-
-/* Четыре карточки в ряд узкие: «Оригинальный» входит только с кеглем от ширины окна. */
-@media (min-width: 1024px) {
-  .object__media {
-    max-height: 38vh;
-  }
-
-  .object__title {
-    font-size: min(1.5vw, 24px);
-  }
-}
-
-.object__text {
-  color: var(--text-muted);
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-/* Подпись в одну строку занимает место двух: линии соседних карточек стоят на одной высоте. */
-.object__spec {
-  min-height: calc(2.8em + 13px);
-  margin-top: auto;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-  font-size: var(--fs-small);
-  line-height: 1.4;
-}
-
-@media (max-width: 1024px) {
-  .objects__inner {
-    flex-direction: column;
-  }
-
-  .objects__intro,
-  .objects__list {
-    flex: none;
-    width: 100%;
-  }
-}
-
 @media (max-width: 768px) {
   /* Фильтры на телефоне идут одной строкой и листаются вбок, стрелки ленты не нужны: её ведут пальцем. */
   .ribbon__filters {
@@ -316,31 +232,6 @@
 
   .decor {
     --card: min(46vw, 210px);
-  }
-
-  /* Объекты листаются вбок: фото Cascade City остаётся в родном размере. */
-  .objects__list {
-    display: flex;
-    width: calc(100% + 2 * var(--gutter));
-    margin-inline: calc(-1 * var(--gutter));
-    padding-inline: var(--gutter);
-    overflow: auto hidden;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--gutter);
-    scrollbar-width: none;
-  }
-
-  .objects__list::-webkit-scrollbar {
-    display: none;
-  }
-
-  /* Карточка за краем экрана не должна ждать появления: её видят только после прокрутки вбок.
-     Гасится длительность, а не сама анимация: иначе при повороте планшета появление играет заново. */
-  .object {
-    flex: 0 0 min(62vw, 260px);
-    opacity: 1;
-    animation-duration: 0s;
-    scroll-snap-align: start;
   }
 }
 

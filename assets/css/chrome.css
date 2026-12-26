@@ -282,18 +282,6 @@
   gap: clamp(28px, 4vw, 72px);
 }
 
-.footer__brand {
-  display: flex;
-  flex: 1 1 240px;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
-}
-
-.footer__slogan {
-  color: var(--color-leaf);
-}
-
 .footer__nav {
   display: flex;
   flex: 1 1 200px;
@@ -316,6 +304,10 @@
   font: 500 12px / 1 var(--font-text);
   letter-spacing: var(--track-caps);
   text-transform: uppercase;
+}
+
+.footer__heading--next {
+  padding-top: 18px;
 }
 
 .footer__text {
@@ -412,22 +404,77 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 28px clamp(28px, 4vw, 72px);
   margin-top: clamp(36px, 5vw, 72px);
   padding-top: clamp(24px, 3vw, 40px);
   border-top: 1px solid var(--color-paper-line);
 }
 
+.footer__proofs {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
 .footer__marks {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: clamp(24px, 3vw, 48px);
+  gap: 18px clamp(14px, 2.2vw, 36px);
 }
 
 .footer__sign {
   width: auto;
   height: 56px;
   fill: var(--color-paper);
+}
+
+.footer__sign--ce {
+  height: 34px;
+}
+
+/* У CARB своего знака нет, требование обозначают надписью. */
+.footer__carb {
+  padding: 10px 12px;
+  border: 1px solid currentColor;
+  font: 500 17px / 1 var(--font-head);
+}
+
+@media (max-width: 480px) {
+  .footer__sign {
+    height: 46px;
+  }
+
+  .footer__sign--ce {
+    height: 28px;
+  }
+
+  .footer__carb {
+    padding: 8px;
+    font-size: 14px;
+  }
+}
+
+.footer__about {
+  flex: 1 1 320px;
+  max-width: 40em;
+  color: var(--color-paper-muted);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+.footer__where {
+  color: var(--color-paper);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color var(--transition);
+}
+
+@media (hover: hover) {
+  .footer__where:hover {
+    color: var(--color-leaf);
+  }
 }
 
 .footer__copy {

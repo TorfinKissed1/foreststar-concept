@@ -1,0 +1,217 @@
+/* Сертификаты: полоса со знаками и окно, в котором о каждом сказано подробно. */
+
+.certificates {
+  padding-block: clamp(36px, min(4.4vw, 6vh), 72px);
+}
+
+.certificates__inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(28px, 6vw, 112px);
+}
+
+.certificates__text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: clamp(12px, 1.4vw, 20px);
+  min-width: 0;
+}
+
+.certificates__group {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(20px, 2vw, 32px);
+  min-width: 0;
+}
+
+.certificates__list {
+  display: flex;
+  gap: clamp(24px, 3vw, 56px);
+}
+
+.certificate {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.certificate__logo {
+  width: auto;
+  height: clamp(64px, 6vw, 88px);
+  fill: var(--color-forest);
+}
+
+.certificate__name {
+  max-width: 9em;
+  font: 500 clamp(15px, 1.2vw, 18px) / 1.15 var(--font-head);
+  letter-spacing: var(--track-head);
+  text-transform: uppercase;
+}
+
+/* Окно с текстом: на компьютере по центру, на телефоне во весь экран. */
+.info-window {
+  width: min(92vw, 760px);
+  max-width: none;
+  max-height: min(88vh, 860px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--color-paper);
+  color: var(--color-forest);
+}
+
+/* Цвет числом: в Safari до 17.4 подложка не видит переменных из :root. */
+.info-window::backdrop {
+  background: rgba(17, 37, 32, 0.8);
+}
+
+.info-window[open] {
+  display: flex;
+  animation: viewer-in 0.3s ease-out;
+}
+
+.info-window[open]::backdrop {
+  animation: veil-in 0.3s ease-out;
+}
+
+.info-window--closing[open] {
+  animation: viewer-out 0.22s ease-in forwards;
+}
+
+.info-window--closing[open]::backdrop {
+  animation: veil-out 0.22s ease-in forwards;
+}
+
+.info-window__panel {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: clamp(24px, 3.4vw, 48px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.info-window__panel:focus-visible {
+  outline: none;
+}
+
+.info-window__panel::-webkit-scrollbar {
+  display: none;
+}
+
+.info-window__title {
+  padding: 0 56px clamp(16px, 2vw, 24px) 0;
+  font: 500 clamp(24px, 2.4vw, 34px) / 1.1 var(--font-head);
+  letter-spacing: var(--track-head);
+  text-transform: uppercase;
+}
+
+.info-window__close {
+  position: absolute;
+  top: clamp(12px, 2.4vw, 34px);
+  right: clamp(12px, 2.4vw, 34px);
+  background: var(--color-paper);
+}
+
+.proof {
+  display: flex;
+  gap: clamp(18px, 2.4vw, 32px);
+  padding-block: clamp(18px, 2vw, 26px);
+  border-top: 1px solid var(--color-forest-line);
+}
+
+.proof__logo {
+  flex: none;
+  width: 76px;
+  height: 66px;
+  fill: var(--color-forest);
+}
+
+.proof__body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.proof__text {
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+
+.proof__link {
+  padding: 4px 0;
+  color: var(--color-sage);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color var(--transition);
+}
+
+@media (hover: hover) {
+  .proof__link:hover {
+    color: var(--color-forest);
+  }
+}
+
+@media (max-width: 1024px) {
+  .certificates__inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .certificates__text {
+    flex: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .certificates__group {
+    align-items: stretch;
+  }
+
+  .certificates__list {
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .certificate {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .certificate__logo {
+    height: 60px;
+  }
+
+  .certificate__name {
+    font-size: 12px;
+  }
+
+  .certificates__button {
+    padding: 14px 16px;
+    line-height: 1.35;
+  }
+
+  .info-window {
+    width: 100%;
+    height: 100dvh;
+    max-height: none;
+  }
+
+  .info-window__panel {
+    padding: 24px var(--gutter) max(24px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .proof {
+    flex-direction: column;
+    gap: 12px;
+  }
+}

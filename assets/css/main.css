@@ -280,6 +280,11 @@ address {
   color: var(--color-paper);
 }
 
+.button--line-dark {
+  border-color: rgba(17, 37, 32, 0.4);
+  color: var(--color-forest);
+}
+
 @media (hover: hover) {
   .button--light:hover {
     background: var(--color-leaf);
@@ -288,6 +293,12 @@ address {
   .button--line-light:hover {
     border-color: var(--color-paper);
     background: var(--color-paper-fill);
+  }
+
+  .button--line-dark:hover {
+    border-color: var(--color-forest);
+    background: var(--color-forest);
+    color: var(--color-paper);
   }
 }
 

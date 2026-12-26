@@ -12,12 +12,12 @@
     { title: 'Технологии FOREST STAR', meta: 'Пиленый слой, браширование, селекции, размеры', hash: '#technology', words: 'паркет доска экстра прайм шлифовка шип-паз замок click толщина длина ширина' },
     { title: 'Каталог', meta: 'Породы, размеры, декоры', hash: '#catalog', words: 'дуб ясень орех палуба ёлка версаль форматы толщина ширина длина упаковка' },
     { title: 'Где купить', meta: '30 салонов в пяти городах', hash: '#where', words: 'салоны партнёры карта москва санкт-петербург екатеринбург ростов сочи' },
-    { title: 'Объекты', meta: 'Торонто, Ванкувер', hash: '#objects', words: 'one york cascade city' },
+    { title: 'Объекты', meta: 'Ролики с объектов, склад, доставка', hash: '#objects', words: 'форестар рус поставщик скидки индивидуальный заказ' },
     { title: 'Отзывы', meta: 'Что говорят клиенты', hash: '#reviews', words: 'клиенты мнения' },
-    { title: 'Сертификаты', meta: 'FSC, FloorScore', hash: '#certificates', words: 'environmental choice' },
+    { title: 'Сертификаты', meta: 'FSC, FloorScore', hash: '#certificates', words: 'environmental choice международные coc' },
     { title: 'Укладка и уход', meta: 'Ремонт, уборка, микроклимат', hash: '#care', words: 'влажность' },
     { title: 'Вопросы и ответы', meta: 'Тёплый пол, вода, кухня', hash: '#faq', words: 'хранение замена доски' },
-    { title: 'Контакты', meta: 'Москва, ул. Одесская, 2', hash: '#footer', words: 'офис реквизиты адрес telegram форестар рус' }
+    { title: 'Контакты', meta: 'Москва, ул. Одесская, 2', hash: '#footer', words: 'офис склад химки реквизиты огрн инн адрес telegram вконтакте форестар рус' }
   ];
   // У каждой секции есть пункт меню: при прокрутке подсветка идёт слева направо и не гаснет.
   const NAV_BY_TITLE = {
@@ -100,9 +100,7 @@
 
   function initHeader() {
     const header = document.querySelector('[data-header]');
-    const sync = function () {
-      header.classList.toggle('header--solid', window.scrollY > 8);
-    };
+    const sync = function () { header.classList.toggle('header--solid', window.scrollY > 8); };
     window.addEventListener('scroll', sync, { passive: true });
     sync();
   }
@@ -430,6 +428,21 @@
     });
   }
 
+  // Окно с текстом открывает кнопка с data-window-open="id окна"; без скрипта кнопка скрыта. Фокус берёт само окно, а не первая ссылка.
+  function initWindows() {
+    document.querySelectorAll('[data-window-open]').forEach(function (button) {
+      const dialog = document.getElementById(button.getAttribute('data-window-open'));
+      const close = function () { closeDialog(dialog, 'info-window--closing'); };
+      bindDialog(dialog, 'info-window--closing', close);
+      dialog.querySelector('[data-window-close]').addEventListener('click', close);
+      button.hidden = false;
+      button.addEventListener('click', function () {
+        openDialog(dialog);
+        dialog.querySelector('[data-window-panel]').focus();
+      });
+    });
+  }
+
   // Фото декора раскрывается на всё окно, нажатия по нему разбирает photo-zoom.js; без скрипта ссылка ведёт на сам файл.
   function initPhoto() {
     const dialog = document.querySelector('[data-photo]');
@@ -500,5 +513,6 @@
   initMenu();
   initSearch();
   initViewer();
+  initWindows();
   initPhoto();
 })();
