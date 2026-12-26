@@ -1,0 +1,71 @@
+/* Столбик у правого края: соцсети и «Наверх». Появляется после первого экрана, его показывает up.js; без скрипта виден всегда. */
+
+.up {
+  position: fixed;
+  z-index: 40;
+  right: max(calc((var(--gutter) - 40px) / 2), env(safe-area-inset-right, 0px));
+  bottom: clamp(16px, 3vh, 32px);
+  display: flex;
+  flex-direction: column;
+  transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+}
+
+.up--hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+}
+
+/* Рамка держит кнопку заметной и на тёмных секциях, и на бумажных. */
+.up__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 44px;
+  border: 1px solid var(--color-sage);
+  border-bottom-width: 0;
+  background: var(--color-forest);
+  color: var(--color-paper);
+  transition: background-color var(--transition);
+}
+
+.up__link:last-child {
+  border-bottom-width: 1px;
+}
+
+.up__link:focus-visible {
+  outline-color: var(--color-leaf);
+  outline-offset: -4px;
+}
+
+.up__icon {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.up__icon--arrow {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  transform: rotate(-90deg);
+}
+
+@media (hover: hover) {
+  .up__link:hover {
+    background: var(--color-sage);
+  }
+}
+
+/* На телефоне столбик стоит над нижней панелью. */
+@media (max-width: 1023px) {
+  .up {
+    right: max(8px, env(safe-area-inset-right, 0px));
+    bottom: calc(var(--dock-h) + env(safe-area-inset-bottom, 0px) + 12px);
+  }
+
+  .up__link {
+    width: 44px;
+  }
+}

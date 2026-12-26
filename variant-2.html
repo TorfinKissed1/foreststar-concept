@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#112520">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/fonts.css?v=1e358edf">
-  <link rel="stylesheet" href="assets/css/main.css?v=90ce3410">
+  <link rel="stylesheet" href="assets/css/main.css?v=0251799b">
   <link rel="stylesheet" href="assets/css/preloader.css?v=5e660204">
   <link rel="stylesheet" href="assets/css/chrome.css?v=fe8d16b9">
   <link rel="stylesheet" href="assets/css/overlays.css?v=0ffeaa68">
@@ -17,13 +17,14 @@
   <link rel="stylesheet" href="assets/css/quick-board.css?v=ae74a976">
   <link rel="stylesheet" href="assets/css/sections.css?v=7f6a2060">
   <link rel="stylesheet" href="assets/css/technology.css?v=91e18610">
-  <link rel="stylesheet" href="assets/css/catalog.css?v=03212edb">
-  <link rel="stylesheet" href="assets/css/sizes.css?v=f2b1b2db">
+  <link rel="stylesheet" href="assets/css/catalog.css?v=c6ca67f7">
+  <link rel="stylesheet" href="assets/css/sizes.css?v=768074db">
   <link rel="stylesheet" href="assets/css/reviews.css?v=52c3be12">
   <link rel="stylesheet" href="assets/css/where.css?v=c73bf624">
-  <link rel="stylesheet" href="assets/css/objects.css?v=3513aa05">
-  <link rel="stylesheet" href="assets/css/certificates.css?v=855fd43b">
-  <link rel="stylesheet" href="assets/css/info.css?v=e0d5ac1c">
+  <link rel="stylesheet" href="assets/css/objects.css?v=7edb91bd">
+  <link rel="stylesheet" href="assets/css/certificates.css?v=6a4c8c81">
+  <link rel="stylesheet" href="assets/css/info.css?v=fcef22fe">
+  <link rel="stylesheet" href="assets/css/up.css?v=accc40cc">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -119,6 +120,8 @@
     <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.2a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></symbol>
     <symbol id="icon-hand" viewBox="0 0 24 24"><path d="M8 13V4.5a1.5 1.5 0 0 1 3 0V12M11 11.5v-2a1.5 1.5 0 1 1 3 0V12M14 10.5a1.5 1.5 0 0 1 3 0V12M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-1.8a6 6 0 0 1-5-2.7L3.7 13.3a1.5 1.5 0 0 1 .5-2 1.9 1.9 0 0 1 2.3.2L8 13"/></symbol>
     <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-telegram" viewBox="0 0 24 24"><path d="M21.6 3.4 2.9 10.7c-.9.4-.9 1.6 0 1.9l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.7 3.4c.6.4 1.4.1 1.5-.6l3.1-15.8c.1-.9-.6-1.6-1.2-1.3zM9.7 14.6l-.4 3-1.2-4 9-6z"/></symbol>
+    <symbol id="icon-vk" viewBox="0 0 24 24"><path d="M13 18C6.4 18 2.6 13.5 2.5 6h3.3c.1 5.5 2.5 7.8 4.5 8.3V6h3.1v4.7c1.900-.2 3.9-2.4 4.6-4.7h3.1c-.5 2.900-2.700 5.1-4.2 6 1.5.7 4 2.6 4.9 6h-3.4c-.7-2.300-2.500-4-5-4.300V18z"/></symbol>
     <symbol id="icon-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
     <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></symbol>
   </svg>
@@ -636,8 +639,8 @@
       <section class="section section--paper certificates" id="certificates" aria-labelledby="certificates-title">
         <div class="container certificates__inner" data-reveal>
           <div class="certificates__text">
-            <h2 class="subtitle" id="certificates-title">Сертификаты</h2>
-            <p class="text">Международные сертификаты подтверждают высокое качество продукции завода для Канады, США, Японии, Китая, Италии, Австрии, Германии, Сербии и&nbsp;стран <span class="nowrap">Юго-Восточной</span> Азии.</p>
+            <h2 class="title" id="certificates-title">Сертификаты</h2>
+            <p class="text certificates__description">Международные сертификаты подтверждают высокое качество продукции завода для Канады, США, Японии, Китая, Италии, Австрии, Германии, Сербии и&nbsp;стран <span class="nowrap">Юго-Восточной</span> Азии.</p>
           </div>
           <div class="certificates__group">
             <ul class="certificates__list">
@@ -663,31 +666,9 @@
         <div class="container">
           <h2 class="title care__title" id="care-title" data-reveal>Укладка и&nbsp;уход</h2>
           <div class="care__grid">
-            <article class="tip" data-reveal>
-              <figure class="frame tip__media">
-                <video class="frame__media" muted playsinline loop controls preload="none" poster="assets/video/ukladka-pri-remonte-poster.webp" width="720" height="720" aria-label="Укладка паркета во время ремонта" data-video>
-                  <source src="assets/video/ukladka-pri-remonte.mp4" type="video/mp4">
-                </video>
-              </figure>
-              <h3 class="subtitle">Укладка</h3>
-              <p class="text">Паркет укладывают на&nbsp;одном из&nbsp;заключительных этапов ремонта: после стяжки, штукатурки, покраски стен и&nbsp;установки окон. Основание должно быть сухим, ровным, прочным и&nbsp;чистым.</p>
-            </article>
-            <article class="tip" data-reveal>
-              <figure class="frame tip__media">
-                <video class="frame__media" muted playsinline loop controls preload="none" poster="assets/video/voda-na-parkete-poster.webp" width="720" height="720" aria-label="На паркет льют воду и вытирают её" data-video>
-                  <source src="assets/video/voda-na-parkete.mp4" type="video/mp4">
-                </video>
-              </figure>
-              <h3 class="subtitle">Уборка</h3>
-              <p class="text">Нужна хорошо отжатая мягкая салфетка и&nbsp;средства для ухода за&nbsp;паркетом, без агрессивной химии и&nbsp;паровых швабр. Пролитую воду достаточно убрать и&nbsp;вытереть пол насухо.</p>
-            </article>
-            <article class="tip" data-reveal>
-              <figure class="frame tip__media">
-                <img class="frame__media" src="assets/img/photo/pol-ten-640.webp" srcset="assets/img/photo/pol-ten-640.webp 640w, assets/img/photo/pol-ten-1060.webp 1060w" sizes="(max-width: 600px) 92vw, 30vw" width="1060" height="704" alt="Тень от окна на полу английской ёлкой" loading="lazy" decoding="async">
-              </figure>
-              <h3 class="subtitle">Микроклимат</h3>
-              <p class="text">Ориентир для жилых помещений: относительная влажность воздуха около <span class="nowrap">40-60%</span> при температуре <span class="nowrap">20-23&nbsp;°C</span>.</p>
-            </article>
+            <!-- inline:care-tiles:start --><article class="tip" data-reveal><figure class="frame tip__media"><img class="frame__media" src="assets/img/care/ukladka-640.webp" srcset="assets/img/care/ukladka-640.webp 640w, assets/img/care/ukladka-1280.webp 1280w" sizes="(max-width: 600px) 92vw, 30vw" width="1280" height="853" alt="Мастер укладывает паркет ёлкой" loading="lazy" decoding="async"></figure><h3 class="subtitle">Укладка</h3><p class="text">Паркет укладывают на одном из заключительных этапов ремонта: после стяжки, штукатурки, покраски стен и установки окон. Основание должно быть сухим, ровным, прочным и чистым.</p><button class="button button--line-dark tip__more" type="button" aria-haspopup="dialog" data-window-open="care-laying" hidden>Узнать больше<span class="visually-hidden">: укладка</span></button></article>
+            <article class="tip" data-reveal><figure class="frame tip__media"><img class="frame__media" src="assets/img/care/uborka-640.webp" srcset="assets/img/care/uborka-640.webp 640w, assets/img/care/uborka-1280.webp 1280w" sizes="(max-width: 600px) 92vw, 30vw" width="1280" height="853" alt="Женщина протирает паркет плоской шваброй" loading="lazy" decoding="async"></figure><h3 class="subtitle">Уход</h3><p class="text">Нужна хорошо отжатая мягкая салфетка и средства для ухода за паркетом, без агрессивной химии и паровых швабр. Пролитую воду достаточно убрать и вытереть пол насухо.</p><button class="button button--line-dark tip__more" type="button" aria-haspopup="dialog" data-window-open="care-cleaning" hidden>Узнать больше<span class="visually-hidden">: уход</span></button></article>
+            <article class="tip" data-reveal><figure class="frame tip__media"><img class="frame__media" src="assets/img/care/spil-640.webp" srcset="assets/img/care/spil-640.webp 640w, assets/img/care/spil-1280.webp 1280w" sizes="(max-width: 600px) 92vw, 30vw" width="1280" height="853" alt="Срез дерева с годовыми кольцами" loading="lazy" decoding="async"></figure><h3 class="subtitle">База знаний</h3><p class="text">Как устроен верхний слой, зачем браширование, чем хороши селекции Экстра и Прайм, какая влажность нужна паркету.</p><button class="button button--line-dark tip__more" type="button" aria-haspopup="dialog" data-window-open="care-knowledge" hidden>Узнать больше<span class="visually-hidden">: база знаний</span></button></article><!-- inline:care-tiles:end -->
           </div>
         </div>
       </section>
@@ -761,6 +742,18 @@
       <p class="footer__copy">© FOREST&nbsp;STAR, 2026<br>ООО&nbsp;«ФОРЕСТАР&nbsp;РУС». Все права защищены.</p>
     </div>
   </footer>
+
+  <nav class="up" aria-label="Соцсети и возврат наверх" data-up>
+    <a class="up__link" href="https://t.me/foreststar_parquet" aria-label="Telegram-канал" title="Telegram-канал">
+      <svg class="up__icon" aria-hidden="true"><use href="#icon-telegram"/></svg>
+    </a>
+    <a class="up__link" href="https://vk.com/club241582478" aria-label="ВКонтакте" title="ВКонтакте">
+      <svg class="up__icon" aria-hidden="true"><use href="#icon-vk"/></svg>
+    </a>
+    <a class="up__link" href="#top" aria-label="Наверх" title="Наверх">
+      <svg class="up__icon up__icon--arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+    </a>
+  </nav>
 
   <nav class="dock" aria-label="Быстрые переходы">
     <a class="dock__button" href="#top" data-dock-link>
@@ -874,6 +867,25 @@
     </button>
   </dialog>
 
+  <!-- inline:care-windows:start --><dialog class="info-window info-window--full" id="care-laying" aria-labelledby="care-laying-title">
+    <div class="info-window__panel" tabindex="-1" data-window-panel>
+      <div class="guide"><figure class="frame guide__media"><img class="frame__media" src="assets/img/care/ukladka-640.webp" srcset="assets/img/care/ukladka-640.webp 640w, assets/img/care/ukladka-1280.webp 1280w" sizes="(max-width: 1024px) 92vw, 38vw" width="1280" height="853" alt="Мастер укладывает паркет ёлкой" loading="lazy" decoding="async"></figure><div class="guide__body"><h2 class="title" id="care-laying-title">Укладка</h2><p class="guide__lead">Паркет укладывают на одном из заключительных этапов ремонта: после стяжки, штукатурки, покраски стен и установки окон. Основание должно быть сухим, ровным, прочным и чистым.</p><section class="guide__part"><h3 class="subtitle">Хранение до укладки</h3><p class="guide__text">Паркетную доску необходимо хранить в заводской упаковке, в сухом отапливаемом помещении со стабильным микроклиматом и хорошей вентиляцией.</p><p class="guide__text">Упаковки следует размещать горизонтально на ровном сухом основании. Не рекомендуется хранить паркет на балконе, в гараже или других неотапливаемых помещениях.</p><p class="guide__text">Вскрывать заводскую упаковку необходимо непосредственно перед укладкой. Соблюдение этих рекомендаций позволит сохранить геометрическую стабильность доски.</p></section><section class="guide__part"><h3 class="subtitle">Можно ли укладывать на тёплый пол?</h3><p class="guide__text">Да, конструкция инженерной паркетной доски обеспечивает высокую геометрическую стабильность, что позволяет сочетать её с системами тёплого пола при соблюдении рекомендаций производителя.</p><p class="guide__text">Для сохранения эстетики и эксплуатационных характеристик натуральной древесины важно соблюдать температурный режим (как правило, не выше 27 °C на поверхности пола), контролировать влажность основания и воздуха в помещении, а также избегать резких перепадов температуры.</p><p class="guide__text">Перед укладкой паркета FOREST STAR рекомендуем проконсультироваться со специалистом для выбора подходящего способа монтажа.</p></section></div></div>
+    </div>
+    <button class="icon-button info-window__close" type="button" aria-label="Закрыть" data-window-close><svg class="icon-button__icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+  </dialog>
+  <dialog class="info-window info-window--full" id="care-cleaning" aria-labelledby="care-cleaning-title">
+    <div class="info-window__panel" tabindex="-1" data-window-panel>
+      <div class="guide"><figure class="frame guide__media"><img class="frame__media" src="assets/img/care/uborka-640.webp" srcset="assets/img/care/uborka-640.webp 640w, assets/img/care/uborka-1280.webp 1280w" sizes="(max-width: 1024px) 92vw, 38vw" width="1280" height="853" alt="Женщина протирает паркет плоской шваброй" loading="lazy" decoding="async"></figure><div class="guide__body"><h2 class="title" id="care-cleaning-title">Уход</h2><p class="guide__lead">Нужна хорошо отжатая мягкая салфетка и средства для ухода за паркетом, без агрессивной химии и паровых швабр. Пролитую воду достаточно убрать и вытереть пол насухо.</p><section class="guide__part"><h3 class="subtitle">Пролитая вода</h3><p class="guide__text">Достаточно своевременно удалить воду мягкой тканью и вытереть поверхность насухо.</p><p class="guide__text">Высокая точность геометрии паркетной доски FOREST STAR обеспечивает плотное прилегание планок друг к другу, а защитное покрытие снижает воздействие влаги на древесину.</p><p class="guide__text">Однако паркет - это натуральный материал, поэтому важно избегать длительного контакта с водой. Соблюдение простых правил ухода позволит сохранить красоту и эксплуатационные характеристики покрытия на долгие годы.</p></section><section class="guide__part"><h3 class="subtitle">Подходит ли паркет для кухни?</h3><p class="guide__text">Да, инженерный паркет - прекрасное решение для кухни, позволяющее сохранить единую эстетику интерьера без перехода на другие напольные покрытия.</p><p class="guide__text">Многослойная конструкция и качественное защитное покрытие паркета FOREST STAR обеспечивают устойчивость к повседневным эксплуатационным нагрузкам.</p><p class="guide__text">Достаточно соблюдать основные правила ухода: своевременно удалять пролитую жидкость, использовать хорошо отжатую мягкую салфетку и специализированные средства для деревянных полов. От применения агрессивной бытовой химии и паровых швабр следует отказаться.</p></section></div></div>
+    </div>
+    <button class="icon-button info-window__close" type="button" aria-label="Закрыть" data-window-close><svg class="icon-button__icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+  </dialog>
+  <dialog class="info-window info-window--full" id="care-knowledge" aria-labelledby="care-knowledge-title">
+    <div class="info-window__panel" tabindex="-1" data-window-panel>
+      <div class="guide"><figure class="frame guide__media"><img class="frame__media" src="assets/img/care/spil-640.webp" srcset="assets/img/care/spil-640.webp 640w, assets/img/care/spil-1280.webp 1280w" sizes="(max-width: 1024px) 92vw, 38vw" width="1280" height="853" alt="Срез дерева с годовыми кольцами" loading="lazy" decoding="async"></figure><div class="guide__body"><h2 class="title" id="care-knowledge-title">База знаний</h2><p class="guide__lead">Как устроен верхний слой, зачем браширование, чем хороши селекции Экстра и Прайм, какая влажность нужна паркету.</p><section class="guide__part"><h3 class="subtitle">Верхний слой</h3><p class="guide__text">Премиальная инженерная паркетная доска FOREST STAR обладает толстым верхним слоем ценных пород древесины (дуб, ясень и орех), полученным методом продольного пиления. Пиленый слой, в отличие от лущёного шпона, сохраняет полную структуру волокон, поэтому устойчивость к истиранию у продукции FOREST STAR заметно выше, доска выдерживает <span class="nowrap">2-3</span> профессиональные шлифовки.</p></section><section class="guide__part"><h3 class="subtitle">Браширование</h3><p class="guide__text">Мы используем технологию браширования поверхности древесины, открывая её поры и позволяя дереву дышать. Это не только делает атмосферу в помещении здоровой, но и создаёт аутентичную поверхность, на которой отчётливо ощущаются природный рисунок и характер волокон древесины.</p></section><section class="guide__part"><h3 class="subtitle">Селекции</h3><p class="guide__text">Мы предлагаем инженерную паркетную доску в исключительно премиальных и высоких селекциях отбора натуральной древесины Экстра и Прайм, что делает ваш интерьер особенным и неповторимым.</p></section><section class="guide__part"><h3 class="subtitle">Влажность воздуха</h3><p class="guide__text">Для сохранения эстетики и геометрической стабильности паркета рекомендуем поддерживать относительную влажность воздуха в пределах <span class="nowrap">40-60%</span> при температуре <span class="nowrap">20-23 °C</span>.</p><p class="guide__text">Натуральная древесина чутко реагирует на изменения микроклимата: при недостаточной влажности она может усыхать, а при избыточной - расширяться. Особое внимание стоит уделять отопительному сезону, когда воздух в помещении становится сухим.</p><p class="guide__text">Использование увлажнителя воздуха и поддержание стабильного микроклимата помогут сохранить первозданный вид паркета FOREST STAR на долгие годы.</p></section></div></div>
+    </div>
+    <button class="icon-button info-window__close" type="button" aria-label="Закрыть" data-window-close><svg class="icon-button__icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+  </dialog><!-- inline:care-windows:end -->
+
   <dialog class="photo" id="photo" aria-label="Фото декора" data-photo>
     <button class="icon-button photo__close" type="button" aria-label="Закрыть фото" data-photo-close>
       <svg class="icon-button__icon" aria-hidden="true"><use href="#icon-close"/></svg>
@@ -888,10 +900,11 @@
   </dialog>
 
   <script src="assets/js/photo-zoom.js?v=8a3a396d"></script>
-  <script src="assets/js/ui.js?v=33ec3ac8"></script>
+  <script src="assets/js/ui.js?v=3ae182f6"></script>
   <script src="assets/js/quick.js?v=a9b4dcdb"></script>
   <script src="assets/js/sections.js?v=4109b1e7"></script>
   <script src="assets/js/where.js?v=d41bd4da"></script>
+  <script src="assets/js/up.js?v=5dd528d7"></script>
   <script src="assets/js/map.js?v=210a8bc6"></script>
   <script src="assets/js/floor-textures.js?v=dc77001e"></script>
   <script src="assets/js/floor-shaders.js?v=230c54af"></script>
